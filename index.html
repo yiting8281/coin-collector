@@ -177,16 +177,20 @@
         <template x-for="(cat, index) in getCurrentCategories()" :key="cat">
           <div 
             :draggable="isEditMode"
+            @touchstart="if(isEditMode) { dragIdx = index; }"
+            @touchmove="if(isEditMode) { handleTouchMove($event); }"
+            @touchend="if(isEditMode) { handleTouchEnd(); }"
             @dragstart="dragIdx = index; $event.target.classList.add('dragging')"
             @dragend="$event.target.classList.remove('dragging'); dragIdx = null; dragOverIdx = null;"
             @dragover.prevent="dragOverIdx = index"
             @drop="handleDrop(index)"
+            :data-index="index"
             :class="[
               getActiveCategory() === cat && !isEditMode ? 'bg-[#EAE2D5] text-[#5C4636] font-bold shadow-xs' : 'text-[#6E5A58] hover:bg-[#F4EFE6]',
-              isEditMode ? 'cursor-grab active:cursor-grabbing' : '',
+              isEditMode ? 'cursor-grab active:cursor-grabbing touch-none select-none' : '',
               dragOverIdx === index ? 'border-t-2 border-[#7A5C43]' : ''
             ]"
-            class="w-full flex justify-between items-center px-3 py-2 rounded-lg text-sm font-medium transition h-10 border border-transparent"
+            class="w-full flex justify-between items-center px-3 py-2 rounded-lg text-sm font-medium transition h-10 border border-transparent category-item"
           >
             <button @click="if(!isEditMode) { setCategory(cat); isSidebarOpen = false; }" :disabled="isEditMode" class="flex-1 text-left py-0.5 flex items-center gap-2 overflow-hidden disabled:cursor-grab">
               <span class="truncate" x-text="(isEditMode ? '⣿  📁 ' : '📁 ') + cat"></span>
@@ -391,7 +395,6 @@
         pressCoins: [],
         roundCoins: [],
         
-        // 新增了 mapUrl 欄位
         form: { title: '', category: '', newCategory: '', location: '', mapUrl: '', notes: '', image: '' },
         detailCoin: { id: '', title: '', category: '', location: '', mapUrl: '', notes: '', date: '', image: '', type: 'press' },
 
@@ -452,6 +455,33 @@
           this.currentTab = tab;
           this.isEditMode = false;
           this.isSidebarOpen = false;
+        },
+
+        // 手機專用：觸控移動監聽邏輯
+        handleTouchMove(e) {
+          e.preventDefault(); // 防止手機畫面滾動
+          const touch = e.touches[0];
+          // 抓取手指當前碰到的 DOM 節點
+          const target = document.elementFromPoint(touch.clientX, touch.clientY);
+          if (!target) return;
+          
+          // 往上尋找帶有 category-item 標記的分類元素
+          const item = target.closest('.category-item');
+          if (item) {
+            const idx = parseInt(item.getAttribute('data-index'));
+            if (!isNaN(idx)) {
+              this.dragOverIdx = idx;
+            }
+          }
+        },
+
+        // 手機專用：手指放開時進行陣列排序重組
+        handleTouchEnd() {
+          if (this.dragIdx !== null && this.dragOverIdx !== null && this.dragIdx !== this.dragOverIdx) {
+            this.handleDrop(this.dragOverIdx);
+          }
+          this.dragIdx = null;
+          this.dragOverIdx = null;
         },
 
         handleDrop(targetIdx) {
@@ -562,7 +592,7 @@
             const img = new Image(); img.src = e.target.result;
             img.onload = () => {
               const canvas = document.createElement('canvas'); const ctx = canvas.getContext('2d'); const maxW = 800; const scale = maxW / img.width;
-              if (img.width > maxW) { canvas.width = maxW; canvas.height = img.height * scale; } else { canvas.width = img.width; canvas.height = img.height; }
+              if (img.width > maxW) { canvas.width = maxW; canvas.height = img.height * scale; } else { canvas.width = maxW; canvas.height = img.height; }
               ctx.drawImage(img, 0, 0, canvas.width, canvas.height); const compressedBase64 = canvas.toDataURL('image/jpeg', 0.6);
               if (target === 'form') { this.form.image = compressedBase64; } else if (target === 'detail') { this.detailCoin.image = compressedBase64; }
               this.compressStatus = '✅ 壓縮完成！'; setTimeout(() => { this.compressStatus = ''; }, 2000);
