@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>🪙 壓幣珍藏誌 - 暖咖米色手帳版</title>
+  <title>🪙 壓幣收藏本本 </title>
   
   <link rel="manifest" href="manifest.json">
   <link rel="apple-touch-icon" href="my-app-icon.png">
@@ -20,13 +20,15 @@
     ::-webkit-scrollbar-track { background: #F4EFE6; }
     ::-webkit-scrollbar-thumb { background: #CDBFA8; border-radius: 3px; }
     ::-webkit-scrollbar-thumb:hover { background: #A8967E; }
+    /* 拖曳時的視覺效果 */
+    .dragging { opacity: 0.4; background: #EAE2D5 !important; border: 1px dashed #7A5C43 !important; }
   </style>
 </head>
 <body class="bg-[#F9F6F1] text-[#4A3E3D] font-['Noto_Sans_TC'] antialiased" x-data="coinApp()" x-init="init()">
 
   <div class="flex flex-col h-screen overflow-hidden">
     
-<header class="bg-[#FCFAF7] shadow-sm border-b border-[#EFEBE4] shrink-0 z-40 w-full px-3 md:px-6 py-2">
+    <header class="bg-[#FCFAF7] shadow-sm border-b border-[#EFEBE4] shrink-0 z-40 w-full px-3 md:px-6 py-2">
       
       <div class="flex justify-between items-center w-full h-10">
         <div class="flex items-center gap-1.5 min-w-0">
@@ -37,13 +39,14 @@
             ☰
           </button>
           <h1 class="brand-title text-base md:text-xl font-bold flex items-center gap-1 truncate text-[#5C4636]">
-            <span>🪙</span><span class="truncate tracking-wide">壓幣珍藏誌</span>
+            <span>🪙</span><span class="truncate tracking-wide">壓幣收藏本本</span>
           </h1>
         </div>
         
         <div class="flex items-center gap-1 shrink-0">
           <button @click="exportData()" class="bg-[#F4EFE6] hover:bg-[#EAE2D5] text-[#5C4636] text-xs p-2 rounded-lg font-medium transition border border-[#E3DAC9]" title="備份">📥</button>
           <button @click="$refs.importInput.click()" class="bg-[#F4EFE6] hover:bg-[#EAE2D5] text-[#5C4636] text-xs p-2 rounded-lg font-medium transition border border-[#E3DAC9]" title="還原">📤</button>
+          <input type="file" x-ref="importInput" class="hidden" @change="importData($event)">
         </div>
       </div>
 
@@ -100,7 +103,7 @@
           @click="if(!isEditMode) { setCategory('全部'); }"
           :class="getActiveCategory() === '全部' ? 'bg-[#EAE2D5] text-[#5C4636] font-bold shadow-xs' : 'text-[#6E5A58] hover:bg-[#F4EFE6]'"
           :disabled="isEditMode"
-          class="w-full flex justify-between items-center px-3 py-2.5 rounded-lg text-sm font-medium transition mb-1 disabled:opacity-50"
+          class="w-full flex justify-between items-center px-3 py-2.5 rounded-lg text-sm font-medium transition mb-1 disabled:opacity-50 font-sans"
         >
           <span class="flex items-center gap-2">🌍 全部收藏</span>
           <span class="text-xs px-2 py-0.5 rounded-full bg-[#F4EFE6] text-[#6E5A58]" x-text="getCurrentTabCoins().length"></span>
@@ -108,13 +111,22 @@
 
         <div class="border-t my-1 border-[#EFEBE4]"></div>
 
-        <template x-for="cat in getCurrentCategories()" :key="cat">
+        <template x-for="(cat, index) in getCurrentCategories()" :key="cat">
           <div 
-            :class="getActiveCategory() === cat && !isEditMode ? 'bg-[#EAE2D5] text-[#5C4636] font-bold shadow-xs' : 'text-[#6E5A58] hover:bg-[#F4EFE6]'"
-            class="w-full flex justify-between items-center px-3 py-2 rounded-lg text-sm font-medium transition h-10"
+            :draggable="isEditMode"
+            @dragstart="dragIdx = index; $event.target.classList.add('dragging')"
+            @dragend="$event.target.classList.remove('dragging'); dragIdx = null; dragOverIdx = null;"
+            @dragover.prevent="dragOverIdx = index"
+            @drop="handleDrop(index)"
+            :class="[
+              getActiveCategory() === cat && !isEditMode ? 'bg-[#EAE2D5] text-[#5C4636] font-bold shadow-xs' : 'text-[#6E5A58] hover:bg-[#F4EFE6]',
+              isEditMode ? 'cursor-grab active:cursor-grabbing' : '',
+              dragOverIdx === index ? 'border-t-2 border-[#7A5C43]' : ''
+            ]"
+            class="w-full flex justify-between items-center px-3 py-2 rounded-lg text-sm font-medium transition h-10 border border-transparent"
           >
-            <button @click="if(!isEditMode) { setCategory(cat); }" :disabled="isEditMode" class="flex-1 text-left py-0.5 flex items-center gap-2 overflow-hidden disabled:cursor-default">
-              <span class="truncate" x-text="'📁 ' + cat"></span>
+            <button @click="if(!isEditMode) { setCategory(cat); }" :disabled="isEditMode" class="flex-1 text-left py-0.5 flex items-center gap-2 overflow-hidden disabled:cursor-grab">
+              <span class="truncate" x-text="(isEditMode ? '⣿  📁 ' : '📁 ') + cat"></span>
             </button>
             <div class="flex items-center shrink-0">
               <span x-show="!isEditMode" class="text-xs px-1.5 py-0.5 rounded-full bg-[#F4EFE6] text-[#6E5A58]" x-text="getCategoryCount(cat)"></span>
@@ -162,13 +174,22 @@
 
         <div class="border-t my-1 border-[#EFEBE4]"></div>
 
-        <template x-for="cat in getCurrentCategories()" :key="cat">
+        <template x-for="(cat, index) in getCurrentCategories()" :key="cat">
           <div 
-            :class="getActiveCategory() === cat && !isEditMode ? 'bg-[#EAE2D5] text-[#5C4636] font-bold shadow-xs' : 'text-[#6E5A58] hover:bg-[#F4EFE6]'"
-            class="w-full flex justify-between items-center px-3 py-2 rounded-lg text-sm font-medium transition h-10"
+            :draggable="isEditMode"
+            @dragstart="dragIdx = index; $event.target.classList.add('dragging')"
+            @dragend="$event.target.classList.remove('dragging'); dragIdx = null; dragOverIdx = null;"
+            @dragover.prevent="dragOverIdx = index"
+            @drop="handleDrop(index)"
+            :class="[
+              getActiveCategory() === cat && !isEditMode ? 'bg-[#EAE2D5] text-[#5C4636] font-bold shadow-xs' : 'text-[#6E5A58] hover:bg-[#F4EFE6]',
+              isEditMode ? 'cursor-grab active:cursor-grabbing' : '',
+              dragOverIdx === index ? 'border-t-2 border-[#7A5C43]' : ''
+            ]"
+            class="w-full flex justify-between items-center px-3 py-2 rounded-lg text-sm font-medium transition h-10 border border-transparent"
           >
-            <button @click="if(!isEditMode) { setCategory(cat); isSidebarOpen = false; }" :disabled="isEditMode" class="flex-1 text-left py-0.5 flex items-center gap-2 overflow-hidden disabled:cursor-default">
-              <span class="truncate" x-text="'📁 ' + cat"></span>
+            <button @click="if(!isEditMode) { setCategory(cat); isSidebarOpen = false; }" :disabled="isEditMode" class="flex-1 text-left py-0.5 flex items-center gap-2 overflow-hidden disabled:cursor-grab">
+              <span class="truncate" x-text="(isEditMode ? '⣿  📁 ' : '📁 ') + cat"></span>
             </button>
             <div class="flex items-center shrink-0">
               <span x-show="!isEditMode" class="text-xs px-1.5 py-0.5 rounded-full bg-[#F4EFE6] text-[#6E5A58]" x-text="getCategoryCount(cat)"></span>
@@ -208,7 +229,10 @@
                   <h3 class="font-bold text-[#4A3E3D] text-sm md:text-base truncate" x-text="coin.title"></h3>
                   <span class="text-[10px] bg-[#F4EFE6] text-[#7A5C43] border border-[#E3DAC9] px-1.5 py-0.5 rounded shrink-0 font-semibold" x-text="coin.category"></span>
                 </div>
-                <p class="text-xs text-[#6E5A58] truncate flex items-center gap-1"><span>📍</span> <span x-text="coin.location"></span></p>
+                <p class="text-xs text-[#6E5A58] truncate flex items-center gap-1">
+                  <span>📍</span> 
+                  <span x-text="coin.location ? coin.location : (coin.mapUrl ? '已儲存地圖位置' : '未設定地點')"></span>
+                </p>
                 <p class="text-[11px] text-[#A8967E] truncate italic" x-text="coin.notes ? '💬 ' + coin.notes : '無備註'"></p>
               </div>
             </div>
@@ -241,8 +265,12 @@
             </div>
           </div>
           <div>
-            <label class="block text-xs font-semibold text-[#6E5A58] mb-1">在哪裡獲得的？</label>
-            <input type="text" required x-model="form.location" placeholder="例如：日本千葉縣迪士尼樂園" class="w-full border border-[#E3DAC9] rounded-lg px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#7A5C43]" />
+            <label class="block text-xs font-semibold text-[#6E5A58] mb-1">地標/地點名稱（選填）</label>
+            <input type="text" x-model="form.location" placeholder="例如：東京迪士尼樂園" class="w-full border border-[#E3DAC9] rounded-lg px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#7A5C43]" />
+          </div>
+          <div>
+            <label class="block text-xs font-semibold text-[#6E5A58] mb-1">Google Maps 網址（選填）</label>
+            <input type="url" x-model="form.mapUrl" placeholder="https://maps.app.goo.gl/... 或 https://goo.gl/maps/..." class="w-full border border-[#E3DAC9] rounded-lg px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#7A5C43]" />
           </div>
           <div>
             <label class="block text-xs font-semibold text-[#6E5A58] mb-1">新增備註（選填）</label>
@@ -293,10 +321,24 @@
           </div>
           <div class="bg-[#F4EFE6] p-3 rounded-lg border border-[#E3DAC9] flex flex-col gap-1.5">
             <label class="block text-xs font-bold text-[#A8967E]">收藏地點</label>
-            <div class="flex justify-between items-center gap-2">
-              <div x-show="!isDetailEditMode" class="text-xs md:text-sm font-medium text-[#4A3E3D] truncate" x-text="detailCoin.location"></div>
-              <input x-show="isDetailEditMode" type="text" x-model="detailCoin.location" class="w-full border border-[#E3DAC9] bg-white rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#7A5C43]" />
-              <a :href="'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(detailCoin.location)" target="_blank" class="bg-[#96775C] hover:bg-[#7A5C43] text-white text-[11px] px-2.5 py-1.5 rounded font-medium flex items-center gap-1 shrink-0 transition shadow-xs">🗺️ 地圖</a>
+            <div class="flex flex-col gap-2">
+              <div class="flex justify-between items-center gap-2">
+                <div x-show="!isDetailEditMode" class="text-xs md:text-sm font-medium text-[#4A3E3D] truncate" x-text="detailCoin.location ? detailCoin.location : (detailCoin.mapUrl ? '點擊右側開啟自訂地圖' : '未設定地點')"></div>
+                <input x-show="isDetailEditMode" type="text" x-model="detailCoin.location" placeholder="地標/地點名稱（選填）" class="w-full border border-[#E3DAC9] bg-white rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#7A5C43]" />
+                
+                <a 
+                  x-show="detailCoin.mapUrl || detailCoin.location"
+                  :href="detailCoin.mapUrl ? detailCoin.mapUrl : 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(detailCoin.location)" 
+                  target="_blank" 
+                  class="bg-[#96775C] hover:bg-[#7A5C43] text-white text-[11px] px-2.5 py-1.5 rounded font-medium flex items-center gap-1 shrink-0 transition shadow-xs"
+                >
+                  🗺️ 地圖
+                </a>
+              </div>
+              <div x-show="isDetailEditMode">
+                <label class="block text-[11px] text-[#A8967E] mb-0.5">Google Maps 網址</label>
+                <input type="url" x-model="detailCoin.mapUrl" placeholder="https://maps.app.goo.gl/..." class="w-full border border-[#E3DAC9] bg-white rounded-lg px-3 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-[#7A5C43]" />
+              </div>
             </div>
           </div>
           <div>
@@ -338,6 +380,9 @@
       return {
         isOpen: false, isNewCat: false, isDetailOpen: false, isCatModalOpen: false, isEditMode: false, isDetailEditMode: false, isSidebarOpen: false, compressStatus: '', newCatInput: '',
         
+        dragIdx: null,
+        dragOverIdx: null,
+
         currentTab: 'press', 
         pressCategory: '全部',
         roundCategory: '全部',
@@ -346,8 +391,9 @@
         pressCoins: [],
         roundCoins: [],
         
-        form: { title: '', category: '', newCategory: '', location: '', notes: '', image: '' },
-        detailCoin: { id: '', title: '', category: '', location: '', notes: '', date: '', image: '', type: 'press' },
+        // 新增了 mapUrl 欄位
+        form: { title: '', category: '', newCategory: '', location: '', mapUrl: '', notes: '', image: '' },
+        detailCoin: { id: '', title: '', category: '', location: '', mapUrl: '', notes: '', date: '', image: '', type: 'press' },
 
         init() {
           try {
@@ -406,6 +452,14 @@
           this.currentTab = tab;
           this.isEditMode = false;
           this.isSidebarOpen = false;
+        },
+
+        handleDrop(targetIdx) {
+          if (this.dragIdx === null || this.dragIdx === targetIdx) return;
+          let targetCategories = this.currentTab === 'press' ? this.pressCategories : this.roundCategories;
+          const draggedItem = targetCategories.splice(this.dragIdx, 1)[0];
+          targetCategories.splice(targetIdx, 0, draggedItem);
+          this.saveToStorage();
         },
 
         exportData() {
@@ -530,16 +584,16 @@
           
           if (this.currentTab === 'press') {
             if (this.isNewCat && this.form.newCategory && !this.pressCategories.includes(this.form.newCategory)) this.pressCategories.push(this.form.newCategory);
-            this.pressCoins.push({ id: Date.now(), title: this.form.title, category: finalCategory, location: this.form.location, notes: this.form.notes || '', date: new Date().toISOString().split('T')[0], image: this.form.image, type: 'press' });
+            this.pressCoins.push({ id: Date.now(), title: this.form.title, category: finalCategory, location: this.form.location || '', mapUrl: this.form.mapUrl || '', notes: this.form.notes || '', date: new Date().toISOString().split('T')[0], image: this.form.image, type: 'press' });
           } else {
             if (this.isNewCat && this.form.newCategory && !this.roundCategories.includes(this.form.newCategory)) this.roundCategories.push(this.form.newCategory);
-            this.roundCoins.push({ id: Date.now(), title: this.form.title, category: finalCategory, location: this.form.location, notes: this.form.notes || '', date: new Date().toISOString().split('T')[0], image: this.form.image, type: 'round' });
+            this.roundCoins.push({ id: Date.now(), title: this.form.title, category: finalCategory, location: this.form.location || '', mapUrl: this.form.mapUrl || '', notes: this.form.notes || '', date: new Date().toISOString().split('T')[0], image: this.form.image, type: 'round' });
           }
           
           this.saveToStorage(); 
           this.isOpen = false; 
           this.isNewCat = false; 
-          this.form = { title: '', category: this.getCurrentCategories()[0] || '未分類', newCategory: '', location: '', notes: '', image: '' };
+          this.form = { title: '', category: this.getCurrentCategories()[0] || '未分類', newCategory: '', location: '', mapUrl: '', notes: '', image: '' };
         }
       }
     }
