@@ -284,5 +284,144 @@ async function migrateOldCollection(){
 const migrationWait=setInterval(()=>{if(ready){clearInterval(migrationWait);migrateOldCollection()}},150);
 setTimeout(()=>clearInterval(migrationWait),15000);
 </script>
+<style>
+@media (max-width:650px) {
+  body {
+    display:flex;
+    flex-direction:column;
+    min-height:100svh;
+  }
+
+  header {
+    position:relative;
+    top:auto;
+    padding-top:max(10px, env(safe-area-inset-top));
+  }
+
+  .wrap {
+    flex:1;
+    width:100%;
+    padding:12px 14px 24px;
+  }
+
+  .hero {
+    padding:12px 14px;
+    margin-bottom:12px;
+  }
+
+  .hero h1 {
+    font-size:20px;
+  }
+
+  .hero p,
+  .hero .eyebrow {
+    display:none;
+  }
+
+  .stats {
+    margin-top:8px;
+    padding-top:8px;
+  }
+
+  .stat b {
+    font-size:20px;
+  }
+
+  .filters {
+    display:none;
+  }
+
+  .categorybar {
+    flex-wrap:nowrap;
+    margin-bottom:14px;
+  }
+
+  .categorybar .cat-scroll {
+    overflow-x:hidden;
+  }
+
+  .bottom {
+    position:sticky;
+    bottom:0;
+    margin-top:auto;
+    padding-bottom:max(
+      18px, env(safe-area-inset-bottom)
+    );
+  }
+}
+</style>
+
+<script>
+const compactRender = render;
+const compactMobile = matchMedia('(max-width:650px)');
+
+render = function() {
+  compactRender();
+
+  if (!compactMobile.matches || active) return;
+
+  const bar = document.querySelector('.categorybar');
+  if (!bar) return;
+
+  const scroll = bar.querySelector('.cat-scroll');
+  const buttons = [...scroll.querySelectorAll('button')];
+
+  buttons.forEach((button, index) => {
+    button.hidden =
+      index > 2 &&
+      button.dataset.custom !== categoryFilter;
+  });
+
+  const manage = bar.querySelector('#manageCats');
+
+  manage.textContent = '更多 ▾';
+
+  manage.onclick = () => {
+    const dialog = document.createElement('dialog');
+
+    dialog.innerHTML = `
+      <div class="modalhead">
+        <h2>收藏分類</h2>
+        <button id="closeMore">✕</button>
+      </div>
+      <div class="batch" id="allCats"></div>
+    `;
+
+    document.body.appendChild(dialog);
+
+    const names = ['', ...catList(kind)];
+
+    names.forEach(name => {
+      const button = document.createElement('button');
+      button.textContent = name || '全部收藏';
+
+      if (name === categoryFilter) {
+        button.classList.add('primary');
+      }
+
+      button.onclick = () => {
+        categoryFilter = name;
+        country = '';
+        dialog.close();
+        render();
+      };
+
+      dialog.querySelector('#allCats')
+        .appendChild(button);
+    });
+
+    dialog.querySelector('#closeMore').onclick =
+      () => dialog.close();
+
+    dialog.addEventListener('close', () => {
+      dialog.remove();
+    }, {once:true});
+
+    dialog.showModal();
+  };
+};
+
+render();
+</script>
 </body>
 </html>
