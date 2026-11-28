@@ -1,632 +1,288 @@
-<!DOCTYPE html>
-<html lang="zh-TW">
+<!doctype html>
+<html lang="zh-Hant">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-  <title>🪙 壓幣收藏本本 </title>
-  
-  <link rel="manifest" href="manifest.json">
-  <link rel="apple-touch-icon" href="my-app-icon.png">
-  <link rel="icon" type="image/png" href="my-app-icon.png">
-  <meta name="theme-color" content="#7A5C43">
-
-  <script src="https://cdn.tailwindcss.com"></script>
-  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+TC:wght@400;500;700&display=swap" rel="stylesheet">
-  <script defer src="https://unpkg.com/alpinejs@3.x.x/dist/cdn.min.js"></script>
-  <style>
-    [x-cloak] { display: none !important; }
-    @media (max-width: 380px) { .brand-title { font-size: 14px !important; } }
-    ::-webkit-scrollbar { width: 6px; height: 6px; }
-    ::-webkit-scrollbar-track { background: #F4EFE6; }
-    ::-webkit-scrollbar-thumb { background: #CDBFA8; border-radius: 3px; }
-    ::-webkit-scrollbar-thumb:hover { background: #A8967E; }
-    /* 拖曳時的視覺效果 */
-    .dragging { opacity: 0.4; background: #EAE2D5 !important; border: 1px dashed #7A5C43 !important; }
-  </style>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>壓幣珍藏誌｜收藏相簿</title>
+<link rel="manifest" href="manifest.json">
+<link rel="apple-touch-icon" href="my-app-icon.png">
+<link rel="icon" href="my-app-icon.png" type="image/png">
+<meta name="theme-color" content="#765538">
+<style>
+*{box-sizing:border-box} :root{--paper:#f5f0e6;--ink:#47392e;--muted:#827363;--line:#e1d6c5;--accent:#79583d;--white:#fffdf8}body{margin:0;background:var(--paper);color:var(--ink);font:15px/1.55 system-ui,-apple-system,"Noto Sans TC",sans-serif}button,input,select,textarea{font:inherit;color:inherit}button{cursor:pointer;border:1px solid var(--line);border-radius:12px;background:var(--white);padding:9px 13px;white-space:nowrap}button:hover{filter:brightness(.97)}button:focus-visible,input:focus-visible{outline:2px solid var(--accent)}.primary{background:var(--accent);color:white;border-color:var(--accent)}.quiet{background:transparent;border:0}.danger{color:#a33b32}header{background:var(--white);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:5} .top{max-width:1050px;margin:auto;display:flex;align-items:center;justify-content:space-between;padding:13px 20px;gap:10px}.brand{font-family:Georgia,serif;font-size:23px;font-weight:bold;letter-spacing:.08em}.eyebrow{font-size:10px;color:var(--muted);letter-spacing:.17em}.actions{display:flex;gap:8px;align-items:center}.wrap{max-width:1050px;margin:auto;padding:24px 20px 90px}.hero{display:flex;justify-content:space-between;align-items:end;gap:12px;margin-bottom:18px}h1,h2,h3,p{margin:0}h1{font-size:27px;letter-spacing:.02em}h2{font-size:19px}p{color:var(--muted)}.stats{display:flex;gap:13px;text-align:center}.stat{min-width:62px}.stat b{display:block;font-size:24px;font-family:Georgia,serif}.stat small{color:var(--muted)}.tabs{display:flex;gap:6px;background:#e9e0d2;padding:4px;border-radius:14px;margin-bottom:16px;max-width:340px}.tabs button{flex:1;background:transparent;border:0}.tabs button.active{background:white;box-shadow:0 2px 7px #604b3220;font-weight:bold}.search{display:flex;gap:9px;margin-bottom:12px}.search input{flex:1;min-width:0}.field,input,select,textarea{border:1px solid var(--line);border-radius:10px;background:white;padding:11px;width:100%;min-width:0}label{display:block;font-size:13px;font-weight:600;margin-bottom:5px}.filters{display:flex;gap:8px;margin-bottom:22px;flex-wrap:wrap}.filters button{border-radius:99px;padding:6px 14px;font-size:13px}.filters .active{background:var(--ink);color:white;border-color:var(--ink)}.sectionline{display:flex;justify-content:space-between;align-items:center;margin:0 0 12px}.grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px}.card{padding:0;overflow:hidden;text-align:left;white-space:normal;display:block;width:100%;background:var(--white);border-radius:17px;box-shadow:0 3px 14px #59452d09}.cover{aspect-ratio:4/3;background:#e8dfcf;display:grid;place-items:center;overflow:hidden;position:relative}.cover img{width:100%;height:100%;object-fit:contain;background:#e8dfcf}.placeholder{font-family:Georgia,serif;font-size:40px;color:#a98e6e}.badge{position:absolute;bottom:9px;right:9px;background:#47392ed9;color:white;border-radius:99px;padding:4px 9px;font-size:12px}.cardbody{padding:12px 14px}.cardbody h3{font-size:16px;overflow-wrap:anywhere}.meta{font-size:12px;color:var(--muted);margin-top:5px}.empty{border:1px dashed #cbbba5;border-radius:18px;padding:45px 18px;text-align:center;background:#fffaf335}.empty p{margin:8px 0 16px}.crumb{margin-bottom:14px}.albumhero{background:var(--white);border:1px solid var(--line);border-radius:18px;padding:18px;margin-bottom:20px;display:flex;justify-content:space-between;gap:12px;align-items:center}.albumhero h1{font-size:24px}.photo-grid{grid-template-columns:repeat(3,minmax(0,1fr))}.compare .cardbody{display:none}.compare .cover{aspect-ratio:1}.photo-caption{display:flex;justify-content:space-between;align-items:center;gap:5px}.photo-caption button{padding:4px 7px;font-size:12px}.bottom{position:fixed;bottom:0;left:0;right:0;background:#fffdf8ed;border-top:1px solid var(--line);display:flex;justify-content:center;gap:10px;padding:10px 15px calc(10px + env(safe-area-inset-bottom));z-index:4}.bottom button{max-width:350px;flex:1}.status{font-size:11px;color:var(--muted)}dialog{border:1px solid var(--line);border-radius:20px;background:var(--white);color:var(--ink);width:min(580px,calc(100% - 22px));max-height:92dvh;padding:20px;box-shadow:0 12px 60px #0003}dialog::backdrop{background:#30261999}.modalhead{display:flex;justify-content:space-between;align-items:center;margin-bottom:14px}.row{display:grid;grid-template-columns:1fr 1fr;gap:12px}.group{margin-bottom:12px}.hint{font-size:12px;color:var(--muted);margin:5px 0}.batch{display:flex;flex-direction:column;gap:10px;margin:10px 0}.pending{display:grid;grid-template-columns:90px 1fr auto;gap:10px;align-items:center;border:1px solid var(--line);padding:9px;border-radius:12px}.pending img{width:90px;height:84px;object-fit:contain;background:#e8dfcf;border-radius:8px}.pending input{padding:6px}.footer-actions{display:flex;justify-content:flex-end;gap:8px;margin-top:16px}.viewer{background:#1b1713;color:white;border:0;padding:0;width:100%;max-width:100%;height:100dvh;max-height:100dvh;border-radius:0}.viewbar{height:56px;display:flex;justify-content:space-between;align-items:center;padding:8px 15px;gap:5px}.viewbar button{background:#332b23;color:white;border-color:#55463b}.viewimage{height:calc(100dvh - 116px);overflow:auto;display:flex;align-items:center;justify-content:center;touch-action:pan-x pan-y}.viewimage img{max-width:100%;max-height:100%;object-fit:contain;flex:none}.viewimage.zoom img{max-width:none;max-height:none;width:200%;height:auto;align-self:flex-start}.viewimage.zoom{justify-content:flex-start}.viewfoot{display:flex;justify-content:center;align-items:center;gap:12px;height:60px}.toast{position:fixed;bottom:80px;left:50%;transform:translateX(-50%);background:#47392e;color:white;z-index:20;padding:10px 18px;border-radius:12px;max-width:90%;display:none}.settingbox{padding:13px 0;border-bottom:1px solid var(--line)}.settingbox button{margin-top:8px}.muted{color:var(--muted)}[hidden]{display:none!important}@media(max-width:650px){.top{padding:10px 13px}.brand{font-size:19px}.wrap{padding:18px 12px 90px}.hero{align-items:start}.hero h1{font-size:22px}.stats{gap:8px}.stat{min-width:48px}.stat b{font-size:20px}.stat small{font-size:10px}.grid,.photo-grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:10px}.cardbody{padding:10px}.cardbody h3{font-size:14px}.albumhero{padding:13px}.albumhero h1{font-size:20px}.desktoplabel{display:none}.photo-caption{flex-wrap:wrap}.row{gap:8px}}
+/* Thumbnails always occupy identical frames, regardless of source proportions. */
+.cover{position:relative;display:block;width:100%;aspect-ratio:4/3;min-height:0;padding:0;overflow:hidden}
+.cover img{position:absolute;inset:0;width:100%;height:100%;min-width:0;min-height:0;object-fit:contain;object-position:center;background:#e8dfcf}
+.cover .placeholder{position:absolute;inset:0;display:grid;place-items:center}
+.cover .badge{z-index:1}
+.photo-grid .card{align-self:start}
+.compare .cover{aspect-ratio:4/3}
+body[data-ratio="square"] .cover{aspect-ratio:1}
+body[data-ratio="portrait"] .cover{aspect-ratio:3/4}
+body[data-size="compact"] .grid{grid-template-columns:repeat(4,minmax(0,1fr))}
+body[data-size="large"] .grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+.viewer[open]{display:grid;grid-template-rows:auto minmax(0,1fr) auto;position:fixed;inset:0;margin:0;width:100%;height:100dvh;max-height:100dvh;overflow:hidden}
+.viewimage{height:auto;min-height:0;min-width:0}
+.viewfoot{height:auto;min-height:64px;padding:8px 12px calc(8px + env(safe-area-inset-bottom));background:#1b1713}
+.viewfoot button{background:#332b23;color:#fff;border-color:#75614d;font-weight:600;min-width:100px}
+.viewfoot button:disabled{opacity:.4;cursor:default}
+.thumb-preview{position:relative;width:min(100%,420px);margin:12px auto;border-radius:12px;overflow:hidden;background:#e8dfcf;aspect-ratio:4/3;touch-action:none;cursor:grab}
+body[data-ratio="square"] .thumb-preview{aspect-ratio:1}
+body[data-ratio="portrait"] .thumb-preview{aspect-ratio:3/4;max-width:280px}
+.thumb-preview img{position:absolute;inset:0;width:100%;height:100%;object-fit:contain;pointer-events:none}
+.thumb-controls{display:grid;gap:9px}.thumb-controls label{display:flex;justify-content:space-between}.thumb-controls input{padding:0;accent-color:var(--accent)}
+.pending .thumb-edit{font-size:12px;padding:5px 8px;margin-top:6px}
+@media(max-width:650px){body[data-size="compact"] .grid{grid-template-columns:repeat(3,minmax(0,1fr))}body[data-size="large"] .grid{grid-template-columns:1fr}}
+/* Mobile-first browsing layer. Desktop keeps its existing layout. */
+.mobile-search,.mobile-tools,.mobile-camera{display:none}
+@media(max-width:650px){
+  :root{--paper:#f3eee5;--accent:#765538;--white:#fffdf9}
+  body{font-size:14px;-webkit-tap-highlight-color:transparent}
+  header{padding-top:env(safe-area-inset-top);box-shadow:0 3px 16px #47392e0a}
+  .top{padding:12px 16px;min-height:62px}
+  .brand{font-size:21px;letter-spacing:.05em;line-height:1.2}
+  .top .eyebrow{font-size:9px;letter-spacing:.2em;margin-bottom:3px}
+  .actions{gap:8px}.status{font-size:10px;white-space:nowrap}
+  #settingsBtn{min-height:42px;padding:8px 11px;border-radius:13px;font-size:13px}
+  .mobile-search:not([hidden]){display:flex;align-items:center;gap:8px;margin:0 16px 12px;background:#f2ede5;border:1px solid #e3d8c8;border-radius:14px;padding:0 10px;min-height:46px}
+  .mobile-search input{font-size:16px;background:transparent;border:0;padding:10px 0;flex:1;min-width:0;outline:none}
+  .mobile-search button{border:0;background:transparent;padding:5px;min-width:34px;color:var(--muted)}
+  .search{display:none}
+  .wrap{padding:17px 14px calc(110px + env(safe-area-inset-bottom))}
+  .hero{display:block;background:var(--white);border:1px solid var(--line);border-radius:20px;padding:17px 16px 13px;margin-bottom:16px}
+  .hero h1{font-size:24px;line-height:1.25;margin:5px 0}.hero p{font-size:12px}
+  .stats{margin-top:15px;padding-top:12px;border-top:1px solid var(--line);display:grid;grid-template-columns:repeat(3,1fr);gap:0}
+  .stat{min-width:0}.stat+.stat{border-left:1px solid var(--line)}.stat b{font-size:25px;line-height:1.15}.stat small{font-size:11px}
+  .tabs{max-width:none;margin-bottom:14px;border-radius:14px;padding:4px}.tabs button{min-height:42px;font-size:15px}
+  .filters{flex-wrap:nowrap;overflow-x:auto;margin:0 -14px 15px;padding:0 14px 4px;scrollbar-width:none;gap:7px}.filters::-webkit-scrollbar{display:none}.filters button{flex:0 0 auto;min-height:38px;padding:7px 15px}
+  .sectionline{margin-bottom:12px;gap:8px}.sectionline h2{font-size:18px;white-space:nowrap}.sectionline .muted{font-size:12px}.mobile-tools{display:flex;align-items:center;gap:5px;margin-left:auto}
+  .mobile-tools button{display:grid;place-items:center;min-width:42px;min-height:40px;padding:6px;font-size:18px;border-radius:10px;line-height:1}
+  .mobile-tools button[aria-pressed="true"]{background:var(--ink);color:white;border-color:var(--ink)}
+  .grid,.photo-grid{gap:11px;align-items:start}.card{border-radius:14px;box-shadow:0 3px 10px #47392e0a;min-width:0}.cardbody{padding:10px 11px 12px}.cardbody .eyebrow{font-size:10px;letter-spacing:.03em;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}.cardbody h3{font-size:15px;line-height:1.35;overflow-wrap:anywhere}.meta{font-size:11px;margin-top:4px;line-height:1.45;overflow-wrap:anywhere}
+  .badge{font-size:10px;padding:3px 6px;right:5px;bottom:5px}
+  body[data-size="compact"] .grid{gap:7px}body[data-size="compact"] .cardbody{padding:7px}body[data-size="compact"] .cardbody h3{font-size:12px}body[data-size="compact"] .cardbody .meta{font-size:10px}body[data-size="compact"] .badge{font-size:9px}
+  body[data-size="large"] .cardbody{padding:13px 14px}body[data-size="large"] .cardbody h3{font-size:17px}
+  .crumb{border:0;background:transparent;padding:8px 0;min-height:42px;margin-bottom:6px;font-weight:600}
+  .albumhero{padding:16px;border-radius:18px;margin-bottom:18px;align-items:center}.albumhero h1{font-size:24px;line-height:1.25;margin:3px 0 5px}.albumhero p{font-size:12px}.albumhero .eyebrow{font-size:11px;letter-spacing:.04em}#mapBtn{min-height:44px;font-size:13px}
+  #compareBtn{min-height:42px;padding:8px 10px;font-size:13px}.compare .cover img{transform:none!important}
+  .photo-caption{display:block}.photo-caption button{margin-top:6px;min-height:36px;padding:6px 10px;display:inline-block}
+  .bottom{padding:10px 14px calc(10px + env(safe-area-inset-bottom));gap:10px;background:#fffdf9;box-shadow:0 -5px 25px #47392e0b}.bottom button{min-height:50px;border-radius:15px;font-size:15px;font-weight:600}.bottom #homeBtn{flex:0 0 40%}.bottom #addBtn{flex:1;max-width:none}
+  .empty{padding:32px 16px}.empty h2{font-size:18px}
+  dialog:not(.viewer){width:100%;max-width:100%;max-height:94dvh;margin:auto 0 0;border-radius:22px 22px 0 0;padding:16px 16px calc(16px + env(safe-area-inset-bottom));overflow:auto}
+  dialog:not(.viewer) .modalhead{position:sticky;top:-16px;background:var(--white);z-index:3;margin:-16px -16px 12px;padding:14px 16px;border-bottom:1px solid var(--line)}.modalhead button{min-width:44px;min-height:44px}
+  dialog input:not([type=range]),dialog textarea,dialog select{font-size:16px;min-height:46px;padding:10px}.row{gap:10px}.group{margin-bottom:13px}label{font-size:12px}
+  #editForm{display:flex;flex-direction:column}#editForm .modalhead{order:-3}#editForm .group:has(#files){order:-2;border:1px solid var(--line);background:#f6f0e7;padding:13px;border-radius:14px;margin-bottom:16px}#editForm .group:has(#files)>label{font-size:16px}#files{background:var(--white);font-size:13px}
+  .mobile-camera{display:block;width:100%;margin:8px 0 0;min-height:45px;background:var(--white);text-align:center;font-weight:600;border:1px solid var(--line);padding:10px;border-radius:10px}
+  .pending{grid-template-columns:76px minmax(0,1fr) 34px;padding:8px;gap:8px;background:var(--white)}.pending img{width:76px;height:86px}.pending button{min-height:37px;padding:5px}.pending .thumb-edit{min-height:38px;font-size:12px}
+  .footer-actions{position:sticky;bottom:calc(-16px - env(safe-area-inset-bottom));background:var(--white);padding:10px 0 calc(8px + env(safe-area-inset-bottom));margin-top:12px;z-index:2}.footer-actions button{min-height:48px}.footer-actions .primary{flex:1;font-weight:600}
+  .thumb-preview{max-height:42dvh;width:min(100%,420px)}.thumb-controls input{min-height:34px}
+  .viewer .viewbar{min-height:60px;height:auto;padding:9px 13px;padding-top:calc(9px + env(safe-area-inset-top))}.viewer .viewbar button{min-height:43px}.viewer .viewbar span{overflow:hidden;text-overflow:ellipsis;white-space:nowrap;max-width:65%}.viewfoot{gap:12px;padding-bottom:calc(12px + env(safe-area-inset-bottom))}.viewfoot button{min-height:48px}
+  .toast{bottom:calc(84px + env(safe-area-inset-bottom));white-space:normal;width:max-content;max-width:90%}
+}
+.categorybar{display:flex;gap:7px;align-items:center;margin:0 0 9px}.categorybar strong{font-size:13px;white-space:nowrap}.categorybar .cat-scroll{display:flex;gap:6px;overflow-x:auto;flex:1;scrollbar-width:none}.cat-scroll button{font-size:13px;padding:6px 12px;border-radius:99px}.cat-scroll .selected{background:var(--accent);color:white;border-color:var(--accent)}.categorybar>button{font-size:12px;padding:6px 9px}.catrow{display:flex;gap:8px;align-items:center;padding:10px 0;border-bottom:1px solid var(--line)}.catrow span{flex:1;overflow-wrap:anywhere}.catrow button{font-size:12px;padding:7px 9px}.category-field{display:flex;gap:8px}.category-field select{flex:1}.category-field button{flex:none}.category-tag{display:inline-block;background:#eee4d6;color:var(--accent);font-size:11px;border-radius:7px;padding:2px 6px;margin-top:5px}
+@media(max-width:650px){.categorybar{margin-bottom:12px}.cat-scroll button,.categorybar>button{min-height:38px}.category-field button{min-height:46px}.catrow button{min-height:42px}}
+</style>
 </head>
-<body class="bg-[#F9F6F1] text-[#4A3E3D] font-['Noto_Sans_TC'] antialiased" x-data="coinApp()" x-init="init()">
-
-  <div class="flex flex-col h-screen overflow-hidden">
-    
-    <header class="bg-[#FCFAF7] shadow-sm border-b border-[#EFEBE4] shrink-0 z-40 w-full px-3 md:px-6 py-2">
-      
-      <div class="flex justify-between items-center w-full h-10">
-        <div class="flex items-center gap-1.5 min-w-0">
-          <button 
-            @click="isSidebarOpen = !isSidebarOpen" 
-            class="md:hidden text-[#6E5A58] hover:text-[#7A5C43] p-1.5 bg-[#F4EFE6] hover:bg-[#EAE2D5] rounded-lg border border-[#E3DAC9] text-base shrink-0"
-          >
-            ☰
-          </button>
-          <h1 class="brand-title text-base md:text-xl font-bold flex items-center gap-1 truncate text-[#5C4636]">
-            <span>🪙</span><span class="truncate tracking-wide">壓幣收藏本本</span>
-          </h1>
-        </div>
-        
-        <div class="flex items-center gap-1 shrink-0">
-          <button @click="exportData()" class="bg-[#F4EFE6] hover:bg-[#EAE2D5] text-[#5C4636] text-xs p-2 rounded-lg font-medium transition border border-[#E3DAC9]" title="備份">📥</button>
-          <button @click="$refs.importInput.click()" class="bg-[#F4EFE6] hover:bg-[#EAE2D5] text-[#5C4636] text-xs p-2 rounded-lg font-medium transition border border-[#E3DAC9]" title="還原">📤</button>
-          <input type="file" x-ref="importInput" class="hidden" @change="importData($event)">
-        </div>
-      </div>
-
-      <div class="flex justify-between items-center w-full mt-1.5 pt-1.5 border-t border-[#F4EFE6] md:border-t-0 md:mt-0 md:pt-0">
-        <div class="flex bg-[#F4EFE6] p-0.5 rounded-lg border border-[#E3DAC9] shadow-inner shrink-0">
-          <button 
-            @click="switchTab('press')" 
-            :class="currentTab === 'press' ? 'bg-[#7A5C43] text-white shadow-sm' : 'text-[#6E5A58] hover:text-[#7A5C43]'"
-            class="px-3 py-1 rounded-md text-xs md:text-sm font-bold transition duration-200 flex items-center gap-1"
-          >
-            <span>🔨</span><span>壓幣</span>
-          </button>
-          <button 
-            @click="switchTab('round')" 
-            :class="currentTab === 'round' ? 'bg-[#7A5C43] text-white shadow-sm' : 'text-[#6E5A58] hover:text-[#7A5C43]'"
-            class="px-3 py-1 rounded-md text-xs md:text-sm font-bold transition duration-200 flex items-center gap-1"
-          >
-            <span>🟡</span><span>圓幣</span>
-          </button>
-        </div>
-
-        <div class="shrink-0">
-          <button @click="openAddModal()" class="bg-[#7A5C43] hover:bg-[#654C36] text-[#FCFAF7] px-3.5 py-1.5 rounded-lg font-bold shadow-sm transition flex items-center gap-0.5 text-xs md:text-sm">
-            <span>➕</span><span>記錄</span>
-          </button>
-        </div>
-      </div>
-
-    </header>
-
-    <div class="flex flex-1 overflow-hidden relative">
-      
-      <div x-show="isSidebarOpen" x-cloak @click="isSidebarOpen = false" class="md:hidden fixed inset-0 bg-black/40 z-40"></div>
-
-      <aside class="hidden md:flex w-64 bg-[#FCFAF7] border-r border-[#EFEBE4] p-4 flex-col gap-1 overflow-y-auto select-none z-20 shrink-0 h-full">
-        <div class="flex justify-between items-center mb-3 px-2 h-8">
-          <h2 class="text-xs font-bold text-[#A8967E] uppercase tracking-wider" x-text="currentTab === 'press' ? '壓幣分類快選' : '圓幣分類快選'"></h2>
-          <button 
-            @click="isEditMode = !isEditMode" 
-            :class="isEditMode ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-[#F4EFE6] text-[#5C4636] hover:bg-[#EAE2D5] border-[#E3DAC9]'"
-            class="text-xs px-2 py-1 rounded font-medium border transition flex items-center gap-1"
-          >
-            <span x-text="isEditMode ? '✅ 完成' : '⚙️ 整理'"></span>
-          </button>
-        </div>
-
-        <div x-show="isEditMode" class="mb-2 px-1">
-          <button @click="isCatModalOpen = true" class="w-full text-center text-xs bg-[#FDFBF7] hover:bg-[#F4EFE6] text-[#7A5C43] py-2 rounded-lg font-semibold transition border border-dashed border-[#CDBFA8]">
-            ➕ 新增全新分類
-          </button>
-        </div>
-        
-        <button
-          @click="if(!isEditMode) { setCategory('全部'); }"
-          :class="getActiveCategory() === '全部' ? 'bg-[#EAE2D5] text-[#5C4636] font-bold shadow-xs' : 'text-[#6E5A58] hover:bg-[#F4EFE6]'"
-          :disabled="isEditMode"
-          class="w-full flex justify-between items-center px-3 py-2.5 rounded-lg text-sm font-medium transition mb-1 disabled:opacity-50 font-sans"
-        >
-          <span class="flex items-center gap-2">🌍 全部收藏</span>
-          <span class="text-xs px-2 py-0.5 rounded-full bg-[#F4EFE6] text-[#6E5A58]" x-text="getCurrentTabCoins().length"></span>
-        </button>
-
-        <div class="border-t my-1 border-[#EFEBE4]"></div>
-
-        <template x-for="(cat, index) in getCurrentCategories()" :key="cat">
-          <div 
-            :draggable="isEditMode"
-            @dragstart="dragIdx = index; $event.target.classList.add('dragging')"
-            @dragend="$event.target.classList.remove('dragging'); dragIdx = null; dragOverIdx = null;"
-            @dragover.prevent="dragOverIdx = index"
-            @drop="handleDrop(index)"
-            :class="[
-              getActiveCategory() === cat && !isEditMode ? 'bg-[#EAE2D5] text-[#5C4636] font-bold shadow-xs' : 'text-[#6E5A58] hover:bg-[#F4EFE6]',
-              isEditMode ? 'cursor-grab active:cursor-grabbing' : '',
-              dragOverIdx === index ? 'border-t-2 border-[#7A5C43]' : ''
-            ]"
-            class="w-full flex justify-between items-center px-3 py-2 rounded-lg text-sm font-medium transition h-10 border border-transparent"
-          >
-            <button @click="if(!isEditMode) { setCategory(cat); }" :disabled="isEditMode" class="flex-1 text-left py-0.5 flex items-center gap-2 overflow-hidden disabled:cursor-grab">
-              <span class="truncate" x-text="(isEditMode ? '⣿  📁 ' : '📁 ') + cat"></span>
-            </button>
-            <div class="flex items-center shrink-0">
-              <span x-show="!isEditMode" class="text-xs px-1.5 py-0.5 rounded-full bg-[#F4EFE6] text-[#6E5A58]" x-text="getCategoryCount(cat)"></span>
-              <div x-show="isEditMode" class="flex items-center gap-1">
-                <button @click.stop="editCategoryPrompt(cat)" class="text-[#6E5A58] hover:text-[#7A5C43] text-xs px-1.5 py-1 bg-[#FDFBF7] hover:bg-[#F4EFE6] rounded border border-[#E3DAC9] transition">✏️</button>
-                <button @click.stop="deleteCategory(cat)" class="text-[#6E5A58] hover:text-red-600 text-xs px-1.5 py-1 bg-[#FDFBF7] hover:bg-[#F4EFE6] rounded border border-[#E3DAC9] transition">❌</button>
-              </div>
-            </div>
-          </div>
-        </template>
-      </aside>
-
-      <aside x-show="isSidebarOpen" x-cloak class="md:hidden fixed top-0 bottom-0 left-0 w-64 bg-[#FCFAF7] border-r border-[#EFEBE4] p-4 flex flex-col gap-1 overflow-y-auto select-none z-50 h-full shadow-2xl">
-        <div class="flex justify-between items-center mb-4 border-b border-[#EFEBE4] pb-2">
-          <span class="font-bold text-[#5C4636]" x-text="currentTab === 'press' ? '📋 壓幣選單' : '📋 圓幣選單'"></span>
-          <button @click="isSidebarOpen = false" class="text-gray-400 text-xl px-2">×</button>
-        </div>
-
-        <div class="flex justify-between items-center mb-3 px-2 h-8">
-          <h2 class="text-xs font-bold text-[#A8967E] uppercase tracking-wider">分類快選</h2>
-          <button 
-            @click="isEditMode = !isEditMode" 
-            :class="isEditMode ? 'bg-emerald-50 text-emerald-700 border-emerald-200' : 'bg-[#F4EFE6] text-[#5C4636] hover:bg-[#EAE2D5] border-[#E3DAC9]'"
-            class="text-xs px-2 py-1 rounded font-medium border transition flex items-center gap-1"
-          >
-            <span x-text="isEditMode ? '✅ 完成' : '⚙️ 整理'"></span>
-          </button>
-        </div>
-
-        <div x-show="isEditMode" class="mb-2 px-1">
-          <button @click="isCatModalOpen = true" class="w-full text-center text-xs bg-[#FDFBF7] hover:bg-[#F4EFE6] text-[#7A5C43] py-2 rounded-lg font-semibold transition border border-dashed border-[#CDBFA8]">
-            ➕ 新增全新分類
-          </button>
-        </div>
-        
-        <button
-          @click="if(!isEditMode) { setCategory('全部'); isSidebarOpen = false; }"
-          :class="getActiveCategory() === '全部' ? 'bg-[#EAE2D5] text-[#5C4636] font-bold shadow-xs' : 'text-[#6E5A58] hover:bg-[#F4EFE6]'"
-          :disabled="isEditMode"
-          class="w-full flex justify-between items-center px-3 py-2.5 rounded-lg text-sm font-medium transition mb-1 disabled:opacity-50"
-        >
-          <span class="flex items-center gap-2">🌍 全部收藏</span>
-          <span class="text-xs px-2 py-0.5 rounded-full bg-[#F4EFE6] text-[#6E5A58]" x-text="getCurrentTabCoins().length"></span>
-        </button>
-
-        <div class="border-t my-1 border-[#EFEBE4]"></div>
-
-        <template x-for="(cat, index) in getCurrentCategories()" :key="cat">
-          <div 
-            :draggable="isEditMode"
-            @touchstart="if(isEditMode) { dragIdx = index; }"
-            @touchmove="if(isEditMode) { handleTouchMove($event); }"
-            @touchend="if(isEditMode) { handleTouchEnd(); }"
-            @dragstart="dragIdx = index; $event.target.classList.add('dragging')"
-            @dragend="$event.target.classList.remove('dragging'); dragIdx = null; dragOverIdx = null;"
-            @dragover.prevent="dragOverIdx = index"
-            @drop="handleDrop(index)"
-            :data-index="index"
-            :class="[
-              getActiveCategory() === cat && !isEditMode ? 'bg-[#EAE2D5] text-[#5C4636] font-bold shadow-xs' : 'text-[#6E5A58] hover:bg-[#F4EFE6]',
-              isEditMode ? 'cursor-grab active:cursor-grabbing touch-none select-none' : '',
-              dragOverIdx === index ? 'border-t-2 border-[#7A5C43]' : ''
-            ]"
-            class="w-full flex justify-between items-center px-3 py-2 rounded-lg text-sm font-medium transition h-10 border border-transparent category-item"
-          >
-            <button @click="if(!isEditMode) { setCategory(cat); isSidebarOpen = false; }" :disabled="isEditMode" class="flex-1 text-left py-0.5 flex items-center gap-2 overflow-hidden disabled:cursor-grab">
-              <span class="truncate" x-text="(isEditMode ? '⣿  📁 ' : '📁 ') + cat"></span>
-            </button>
-            <div class="flex items-center shrink-0">
-              <span x-show="!isEditMode" class="text-xs px-1.5 py-0.5 rounded-full bg-[#F4EFE6] text-[#6E5A58]" x-text="getCategoryCount(cat)"></span>
-              <div x-show="isEditMode" class="flex items-center gap-1">
-                <button @click.stop="editCategoryPrompt(cat)" class="text-[#6E5A58] hover:text-[#7A5C43] text-xs px-1.5 py-1 bg-[#FDFBF7] hover:bg-[#F4EFE6] rounded border border-[#E3DAC9] transition">✏️</button>
-                <button @click.stop="deleteCategory(cat)" class="text-[#6E5A58] hover:text-red-600 text-xs px-1.5 py-1 bg-[#FDFBF7] hover:bg-[#F4EFE6] rounded border border-[#E3DAC9] transition">❌</button>
-              </div>
-            </div>
-          </div>
-        </template>
-      </aside>
-
-      <main class="flex-1 p-4 md:p-6 overflow-y-auto bg-[#F9F6F1] w-full">
-        <div class="mb-4">
-          <h2 class="text-xs md:text-sm font-bold text-[#A8967E] uppercase tracking-wider">
-            目前瀏覽：<span class="text-[#7A5C43] font-bold" x-text="currentTab === 'press' ? '🔨 壓幣' : '🟡 圓幣'"></span> ➡️ <span class="text-[#7A5C43] font-extrabold" x-text="getActiveCategory()"></span>
-          </h2>
-        </div>
-        
-        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
-          <div x-show="filteredCoins().length === 0" class="col-span-full text-center py-12 text-[#A8967E] border-2 border-dashed border-[#CDBFA8] rounded-xl bg-[#FCFAF7] text-sm px-4">
-            目前這個分類還沒有紀錄，點擊右上角按鈕開始記錄吧！
-          </div>
-
-          <template x-for="coin in filteredCoins()" :key="coin.id">
-            <div 
-              @click="openDetailModal(coin)"
-              class="bg-[#FCFAF7] rounded-xl shadow-xs border border-[#EFEBE4] overflow-hidden hover:shadow-md hover:-translate-y-0.5 transition-all duration-300 relative group/card cursor-pointer"
-            >
-              <button @click.stop="deleteCoin(coin.id)" class="absolute top-2 right-2 bg-black/30 hover:bg-red-600 text-[#FCFAF7] w-7 h-7 md:w-6 md:h-6 rounded-full text-sm flex items-center justify-center md:opacity-0 group-hover/card:opacity-100 transition z-10 font-bold">×</button>
-              <div class="h-44 md:h-48 bg-[#EAE2D5] flex items-center justify-center overflow-hidden border-b border-[#EFEBE4]">
-                <template x-if="coin.image"><img :src="coin.image" class="w-full h-full object-cover"></template>
-                <template x-if="!coin.image"><span class="text-[#A8967E] text-sm">📷 無照片</span></template>
-              </div>
-              <div class="p-3.5 flex flex-col gap-1">
-                <div class="flex justify-between items-start gap-2">
-                  <h3 class="font-bold text-[#4A3E3D] text-sm md:text-base truncate" x-text="coin.title"></h3>
-                  <span class="text-[10px] bg-[#F4EFE6] text-[#7A5C43] border border-[#E3DAC9] px-1.5 py-0.5 rounded shrink-0 font-semibold" x-text="coin.category"></span>
-                </div>
-                <p class="text-xs text-[#6E5A58] truncate flex items-center gap-1">
-                  <span>📍</span> 
-                  <span x-text="coin.location ? coin.location : (coin.mapUrl ? '已儲存地圖位置' : '未設定地點')"></span>
-                </p>
-                <p class="text-[11px] text-[#A8967E] truncate italic" x-text="coin.notes ? '💬 ' + coin.notes : '無備註'"></p>
-              </div>
-            </div>
-          </template>
-        </div>
-      </main>
-    </div>
-
-    <div x-show="isOpen" x-cloak class="fixed inset-0 bg-black/40 backdrop-blur-xs flex items-center justify-center z-50 p-4" @keyup.escape.window="isOpen = false">
-      <div class="bg-[#FCFAF7] rounded-xl shadow-xl w-full max-w-md overflow-hidden border border-[#EFEBE4]" @click.away="isOpen = false">
-        <div class="px-5 py-3.5 border-b border-[#EFEBE4] flex justify-between items-center bg-[#F4EFE6]">
-          <h3 class="font-bold text-[#5C4636] text-sm" x-text="currentTab === 'press' ? '記錄我的全新壓幣' : '記錄我的全新圓幣'"></h3>
-          <button type="button" @click="isOpen = false" class="text-gray-400 hover:text-gray-600 text-xl">×</button>
-        </div>
-        <form class="p-4 md:p-6 flex flex-col gap-3 md:gap-4 overflow-y-auto max-h-[calc(100vh-8rem)]" @submit.prevent="saveCoin()">
-          <div>
-            <label class="block text-xs font-semibold text-[#6E5A58] mb-1">收藏標題</label>
-            <input type="text" required x-model="form.title" :placeholder="currentTab === 'press' ? '例如：東京迪士尼樂園米奇限定壓幣' : '例如：富士山登頂紀念金幣'" class="w-full border border-[#E3DAC9] rounded-lg px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#7A5C43]" />
-          </div>
-          <div>
-            <div class="flex justify-between items-center mb-1">
-              <label class="block text-xs font-semibold text-[#6E5A58]">選擇分類</label>
-              <button type="button" @click="isNewCat = !isNewCat" class="text-xs text-[#7A5C43] hover:text-[#654C36] font-medium" x-text="isNewCat ? '⬅️ 選取現有' : '➕ 新增分類'"></button>
-            </div>
-            <div x-show="isNewCat"><input type="text" x-model="form.newCategory" :required="isNewCat" placeholder="請輸入新分類名稱" class="w-full border border-[#E3DAC9] rounded-lg px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#7A5C43]" /></div>
-            <div x-show="!isNewCat">
-              <select x-model="form.category" class="w-full border border-[#E3DAC9] rounded-lg px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#7A5C43]">
-                <template x-for="cat in getCurrentCategories()"><option :value="cat" x-text="cat"></option></template>
-              </select>
-            </div>
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-[#6E5A58] mb-1">地標/地點名稱（選填）</label>
-            <input type="text" x-model="form.location" placeholder="例如：東京迪士尼樂園" class="w-full border border-[#E3DAC9] rounded-lg px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#7A5C43]" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-[#6E5A58] mb-1">Google Maps 網址（選填）</label>
-            <input type="url" x-model="form.mapUrl" placeholder="https://maps.app.goo.gl/... 或 https://goo.gl/maps/..." class="w-full border border-[#E3DAC9] rounded-lg px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#7A5C43]" />
-          </div>
-          <div>
-            <label class="block text-xs font-semibold text-[#6E5A58] mb-1">新增備註（選填）</label>
-            <textarea x-model="form.notes" rows="2" placeholder="寫下具體機台的位置或當時心情..." class="w-full border border-[#E3DAC9] rounded-lg px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#7A5C43]"></textarea>
-          </div>
-          <div class="bg-[#F4EFE6] p-3 rounded-lg border border-[#E3DAC9]">
-            <label class="block text-xs font-bold text-[#5C4636] mb-1.5 flex justify-between"><span>上傳照片</span><span class="text-xs text-indigo-700 font-normal" x-text="compressStatus"></span></label>
-            <input type="file" accept="image/*" class="w-full text-xs text-gray-500 file:mr-3 file:py-1.5 file:px-3 file:rounded-full file:border-0 file:text-xs file:font-semibold file:bg-[#7A5C43] file:text-white file:cursor-pointer hover:file:bg-[#654C36]" @change="handleImageUpload($event, 'form')" />
-            <div x-show="form.image" class="mt-3 flex justify-center"><img :src="form.image" class="max-h-32 object-contain rounded-md shadow-sm border border-[#E3DAC9]"></div>
-          </div>
-          <div class="flex gap-3 justify-end mt-1 shrink-0">
-            <button type="button" @click="isOpen = false" class="px-4 py-2 border border-[#E3DAC9] rounded-lg text-sm font-medium text-[#6E5A58] hover:bg-[#F4EFE6]">取消</button>
-            <button type="submit" class="px-4 py-2 bg-[#7A5C43] hover:bg-[#654C36] text-white rounded-lg text-sm font-medium shadow-sm">確認儲存</button>
-          </div>
-        </form>
-      </div>
-    </div>
-
-    <div x-show="isDetailOpen" x-cloak class="fixed inset-0 bg-black/40 backdrop-blur-xs flex items-center justify-center z-50 p-4" @keyup.escape.window="isDetailOpen = false">
-      <div class="bg-[#FCFAF7] rounded-xl shadow-xl w-full max-w-lg overflow-hidden flex flex-col border border-[#EFEBE4]" @click.away="isDetailOpen = false">
-        <div class="h-52 md:h-64 bg-stone-900 flex items-center justify-center relative">
-          <template x-if="detailCoin.image"><img :src="detailCoin.image" class="w-full h-full object-contain"></template>
-          <template x-if="!detailCoin.image"><span class="text-[#A8967E] text-sm">📷 尚無照片</span></template>
-          <button type="button" @click="isDetailOpen = false" x-show="!isDetailEditMode" class="absolute top-3 right-3 bg-black/50 text-white w-8 h-8 rounded-full flex items-center justify-center text-xl hover:bg-black/70">×</button>
-        </div>
-        <div class="p-4 md:p-6 flex flex-col gap-3 md:gap-4 overflow-y-auto max-h-[calc(100vh-15rem)]">
-          <div class="flex justify-between items-center border-b border-[#EFEBE4] pb-2">
-            <span class="text-xs font-bold text-[#A8967E] uppercase">收藏詳細內容</span>
-            <button type="button" @click="toggleDetailEditMode()" :class="isDetailEditMode ? 'bg-emerald-600 hover:bg-emerald-700 text-white' : 'bg-[#F4EFE6] text-[#7A5C43] hover:bg-[#EAE2D5] border-[#E3DAC9]'" class="text-xs px-3 py-1.5 rounded-lg font-semibold transition border flex items-center gap-1 shadow-xs">
-              <span x-text="isDetailEditMode ? '💾 儲存修改' : '✏️ 編輯卡片'"></span>
-            </button>
-          </div>
-          <div x-show="isDetailEditMode" class="bg-[#F4EFE6] p-3 rounded-lg border border-dashed border-[#CDBFA8]">
-            <label class="block text-xs font-bold text-[#7A5C43] mb-1 flex justify-between"><span>🔄 更換或補上照片</span><span class="text-xs text-indigo-700 font-normal" x-text="compressStatus"></span></label>
-            <input type="file" accept="image/*" class="w-full text-xs text-gray-500 file:mr-3 file:py-1.5 file:px-3 file:rounded-md file:border-0 file:text-xs file:font-semibold file:bg-[#7A5C43] file:text-white file:cursor-pointer hover:file:bg-[#654C36]" @change="handleImageUpload($event, 'detail')" />
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-[#A8967E] mb-0.5">標題</label>
-            <div x-show="!isDetailEditMode" class="text-base md:text-xl font-bold text-[#4A3E3D]" x-text="detailCoin.title"></div>
-            <input x-show="isDetailEditMode" type="text" x-model="detailCoin.title" class="w-full border border-[#E3DAC9] rounded-lg px-3 py-2 text-sm focus:outline-none focus:ring-2 focus:ring-[#7A5C43] font-bold text-[#4A3E3D] bg-white" />
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-[#A8967E] mb-1">所屬分類</label>
-            <div x-show="!isDetailEditMode"><span class="text-xs bg-[#F4EFE6] text-[#7A5C43] px-2.5 py-1 rounded-full font-semibold border border-[#E3DAC9]" x-text="detailCoin.category"></span></div>
-            <select x-show="isDetailEditMode" x-model="detailCoin.category" class="w-full border border-[#E3DAC9] rounded-lg px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#7A5C43]">
-              <template x-for="cat in getCurrentCategories()"><option :value="cat" :selected="detailCoin.category === cat" x-text="cat"></option></template>
-            </select>
-          </div>
-          <div class="bg-[#F4EFE6] p-3 rounded-lg border border-[#E3DAC9] flex flex-col gap-1.5">
-            <label class="block text-xs font-bold text-[#A8967E]">收藏地點</label>
-            <div class="flex flex-col gap-2">
-              <div class="flex justify-between items-center gap-2">
-                <div x-show="!isDetailEditMode" class="text-xs md:text-sm font-medium text-[#4A3E3D] truncate" x-text="detailCoin.location ? detailCoin.location : (detailCoin.mapUrl ? '點擊右側開啟自訂地圖' : '未設定地點')"></div>
-                <input x-show="isDetailEditMode" type="text" x-model="detailCoin.location" placeholder="地標/地點名稱（選填）" class="w-full border border-[#E3DAC9] bg-white rounded-lg px-3 py-1.5 text-sm focus:outline-none focus:ring-2 focus:ring-[#7A5C43]" />
-                
-                <a 
-                  x-show="detailCoin.mapUrl || detailCoin.location"
-                  :href="detailCoin.mapUrl ? detailCoin.mapUrl : 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(detailCoin.location)" 
-                  target="_blank" 
-                  class="bg-[#96775C] hover:bg-[#7A5C43] text-white text-[11px] px-2.5 py-1.5 rounded font-medium flex items-center gap-1 shrink-0 transition shadow-xs"
-                >
-                  🗺️ 地圖
-                </a>
-              </div>
-              <div x-show="isDetailEditMode">
-                <label class="block text-[11px] text-[#A8967E] mb-0.5">Google Maps 網址</label>
-                <input type="url" x-model="detailCoin.mapUrl" placeholder="https://maps.app.goo.gl/..." class="w-full border border-[#E3DAC9] bg-white rounded-lg px-3 py-1.5 text-xs focus:outline-none focus:ring-2 focus:ring-[#7A5C43]" />
-              </div>
-            </div>
-          </div>
-          <div>
-            <label class="block text-xs font-bold text-[#A8967E] mb-1">旅人備註</label>
-            <textarea x-model="detailCoin.notes" :disabled="!isDetailEditMode" rows="3" placeholder="寫下當時的心情..." :class="isDetailEditMode ? 'bg-white focus:ring-2 focus:ring-[#7A5C43]' : 'bg-[#F4EFE6]/50 cursor-not-allowed'" class="w-full border border-[#E3DAC9] rounded-lg px-3 py-2 text-sm focus:outline-none transition"></textarea>
-          </div>
-          <div class="border-t border-[#EFEBE4] pt-3 flex justify-between items-center text-[11px] text-[#A8967E] shrink-0">
-            <span x-text="'日期：' + detailCoin.date"></span>
-            <button type="button" @click="isDetailOpen = false" class="bg-[#F4EFE6] hover:bg-[#EAE2D5] text-[#5C4636] px-3 py-1.5 rounded-lg font-medium transition border border-[#E3DAC9]">關閉</button>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <div x-show="isCatModalOpen" x-cloak class="fixed inset-0 bg-black/40 backdrop-blur-xs flex items-center justify-center z-[60] p-4" @keyup.escape.window="isCatModalOpen = false">
-      <div class="bg-[#FCFAF7] rounded-xl shadow-xl w-full max-w-sm overflow-hidden border border-[#EFEBE4]" @click.away="isCatModalOpen = false">
-        <div class="px-5 py-3 border-b border-[#EFEBE4] flex justify-between items-center bg-[#F4EFE6]">
-          <h3 class="font-bold text-[#5C4636] text-sm">➕ 建立新分類</h3>
-          <button type="button" @click="isCatModalOpen = false" class="text-gray-400 hover:text-gray-600 text-lg">×</button>
-        </div>
-        <div class="p-5 flex flex-col gap-3">
-          <input type="text" x-model="newCatInput" :placeholder="currentTab === 'press' ? '例如：鐵道系列、日本行' : '例如：限定金幣、台灣百岳'" class="w-full border border-[#E3DAC9] rounded-lg px-3 py-2 text-sm bg-white focus:outline-none focus:ring-2 focus:ring-[#7A5C43]" @keyup.enter="addNewCategory()" />
-          <div class="flex justify-end gap-2 text-sm">
-            <button type="button" @click="isCatModalOpen = false" class="px-3 py-1.5 border border-[#E3DAC9] rounded text-[#6E5A58] hover:bg-[#F4EFE6]">取消</button>
-            <button type="button" @click="addNewCategory()" class="px-3 py-1.5 bg-[#7A5C43] hover:bg-[#654C36] text-white rounded shadow-sm font-medium">確認新增</button>
-          </div>
-        </div>
-      </div>
-    </div>
-
-  </div>
-
-  <script>
-    if ('serviceWorker' in navigator) {
-      navigator.serviceWorker.register('data:text/javascript;base64,c2VsZi5hZGRFdmVudExpc3RlbmVyKCdmZXRjaCcsIGZ1bmN0aW9uKGV2ZW50KSB7fSk7').catch(err => {});
+<body>
+<header><div class="top"><div><div class="eyebrow">MY COIN ATLAS</div><div class="brand">壓幣珍藏誌</div></div><div class="actions"><span id="status" class="status">本機測試版</span><button id="settingsBtn" aria-label="設定">⚙ 設定</button></div></div></header>
+<main class="wrap" id="main"></main>
+<nav class="bottom"><button id="homeBtn">⌂ 收藏總覽</button><button class="primary" id="addBtn">＋ 新增收藏</button></nav>
+<dialog id="editor"><form id="editForm"><div class="modalhead"><h2 id="editTitle">新增收藏</h2><button type="button" data-close="editor">✕</button></div>
+<div class="row"><div class="group"><label for="kind">收藏類型</label><select id="kind"><option value="press">壓幣</option><option value="round">圓幣</option></select></div><div class="group"><label for="country">國家／地區</label><input id="country" list="countryList" placeholder="日本、台灣…" required><datalist id="countryList"></datalist></div></div>
+<div class="row"><div class="group"><label for="city">城市（選填）</label><input id="city" list="cityList" placeholder="東京"><datalist id="cityList"></datalist></div><div class="group"><label for="place">景點</label><input id="place" list="placeList" placeholder="東京迪士尼樂園" required><datalist id="placeList"></datalist></div></div>
+<div class="group"><label for="map">地圖連結（選填）</label><input id="map" type="url" placeholder="https://maps.app.goo.gl/…"></div>
+<div class="row"><div class="group"><label for="date">取得日期（選填）</label><input id="date" type="date"></div><div class="group"><label for="title">名稱／系列（選填）</label><input id="title" placeholder="限定款、旅行紀念…"></div></div>
+<div class="group"><label for="notes">備註（選填）</label><textarea id="notes" rows="2" placeholder="機台位置、款式備註"></textarea></div>
+<div class="group"><label for="files">收藏照片</label><input id="files" type="file" accept="image/*" multiple><p class="hint">一張照片可包含多枚壓幣。數量不知道可留空；同一枚的不同角度建議只填一次數量。</p><div id="pending" class="batch"></div></div>
+<div class="footer-actions"><button type="button" data-close="editor">取消</button><button id="saveBtn" class="primary" type="submit">儲存收藏</button></div></form></dialog>
+<dialog id="settings"><div class="modalhead"><h2>設定與備份</h2><button data-close="settings">✕</button></div><p>目前僅儲存在此瀏覽器，尚未連接 Google 雲端。請定期匯出備份。</p><div class="settingbox"><h3>匯出完整備份</h3><p>包含所有照片與收藏資料。</p><button id="exportBtn">下載 JSON</button></div><div class="settingbox"><h3>匯入收藏資料</h3><p>支援舊版壓幣／圓幣珍藏誌 JSON；合併匯入，不覆蓋現有收藏。</p><input type="file" id="importFile" accept=".json,application/json"></div><div class="settingbox"><h3>體驗示範資料</h3><p>加入虛構示範景點與圖案，可單獨移除。</p><button id="demoBtn">加入示範</button> <button id="clearDemo" class="danger">移除示範</button></div></dialog>
+<dialog id="viewer" class="viewer"><div class="viewbar"><button id="closeView">✕</button><span id="viewTitle"></span><button id="zoomBtn">放大</button></div><div class="viewimage" id="viewImage"><img id="largePhoto" alt="收藏照片"></div><div class="viewfoot"><button id="prevPhoto">‹ 上一張</button><span id="photoIndex"></span><button id="nextPhoto">下一張 ›</button></div></dialog>
+<div class="toast" id="toast"></div>
+<script>
+'use strict';
+const $=id=>document.getElementById(id), esc=s=>String(s??'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const uid=()=>crypto.randomUUID?crypto.randomUUID():Date.now()+'-'+Math.random().toString(36).slice(2);
+const key=r=>JSON.stringify([r.type,r.country.trim(),r.city.trim(),r.place.trim()]);
+const validImage=s=>typeof s==='string'&&/^data:image\/(jpeg|png|webp|gif);base64,/i.test(s);
+const safeLink=s=>{try{let u=new URL(s);return ['https:','http:'].includes(u.protocol)?u.href:''}catch{return ''}};
+let records=[],db,kind='press',query='',country='',active=null,compare=false,pending=[],editing=null,viewList=[],viewPos=0,toastTimer,loadingPhotos=false,ready=false;
+function notify(t){$('toast').textContent=t;$('toast').style.display='block';clearTimeout(toastTimer);toastTimer=setTimeout(()=>$('toast').style.display='none',3200)}
+function openDB(){return new Promise((resolve,reject)=>{const req=indexedDB.open('coin-atlas-v2',1);req.onupgradeneeded=()=>req.result.createObjectStore('collection');req.onsuccess=()=>resolve(req.result);req.onerror=()=>reject(req.error)})}
+function load(){return new Promise((resolve,reject)=>{const q=db.transaction('collection').objectStore('collection').get('records');q.onsuccess=()=>resolve(q.result||[]);q.onerror=()=>reject(q.error)})}
+async function persist(next){if(!ready)throw Error('本機資料庫尚未就緒');await new Promise((resolve,reject)=>{const t=db.transaction('collection','readwrite');t.objectStore('collection').put(next,'records');t.oncomplete=resolve;t.onerror=()=>reject(t.error);t.onabort=()=>reject(t.error||Error('寫入中止'))});records=next;render();$('status').textContent='本機已儲存'}
+function groupRows(rows){let map=new Map;for(const r of rows){let k=key(r);if(!map.has(k))map.set(k,[]);map.get(k).push(r)}return [...map.values()].sort((a,b)=>b[0].updated.localeCompare(a[0].updated))}
+function sum(rows){return rows.reduce((n,r)=>n+r.photos.reduce((a,p)=>a+(p.count??0),0),0)}
+function photos(rows){return rows.flatMap(r=>r.photos.map(p=>({...p,row:r})))}
+function label(r){return [r.country,r.city].filter(Boolean).join(' · ')}
+function thumbValues(p){let t=p?.thumb||{},num=(v,d,min,max)=>Number.isFinite(Number(v))&&v!=null?Math.min(max,Math.max(min,Number(v))):d;return {zoom:num(t.zoom,1,1,4),x:num(t.x,0,-100,100),y:num(t.y,0,-100,100)}}
+function thumbTransform(t){return 'translate('+t.x+'%,'+t.y+'%) scale('+t.zoom+')'}
+function cover(p){return p&&validImage(p.src)?'<img loading="lazy" alt="收藏照片" style="transform:'+thumbTransform(thumbValues(p))+'" src="'+esc(p.src)+'">':'<span class="placeholder">◎</span>'}
+function showHome(){active=null;query='';country='';compare=false;render()}
+function wMatch(r){let q=query.trim().toLowerCase();return !q||[r.country,r.city,r.place,r.title,r.notes,r.date].join(' ').toLowerCase().includes(q)}
+function render(){
+const m=$('main'), all=records.filter(r=>r.type===kind);
+if(active){let rows=all.filter(r=>key(r)===active);if(!rows.length){active=null;render();return}let r=rows[0],p=photos(rows),map=rows.find(x=>safeLink(x.map));let link=map?safeLink(map.map):'https://www.google.com/maps/search/?api=1&query='+encodeURIComponent([r.country,r.city,r.place].join(' '));
+m.innerHTML='<button class="crumb" id="backBtn">‹ 返回收藏總覽</button><div class="albumhero"><div><div class="eyebrow">'+esc(label(r))+'</div><h1>'+esc(r.place)+'</h1><p>'+p.length+' 張照片 · '+sum(rows)+' 枚已填數量</p></div><button id="mapBtn">地圖 ↗</button></div><div class="sectionline"><h2>收藏照片</h2><button id="compareBtn">'+(compare?'顯示資訊':'快速比對')+'</button></div><div class="grid photo-grid '+(compare?'compare':'')+'">'+p.map((x,i)=>'<article class="card"><button class="card cover" data-photo="'+i+'">'+cover(x)+(x.count!=null?'<span class="badge">'+x.count+' 枚</span>':'')+'</button><div class="cardbody"><div class="photo-caption"><h3>'+esc(x.row.title||'收藏照片')+'</h3><button data-edit="'+esc(x.row.id)+'">編輯</button></div><div class="meta">'+esc(x.row.date||'日期未填')+'</div><div class="meta">'+esc(x.row.notes)+'</div></div></article>').join('')+rows.filter(x=>!x.photos.length).map(x=>'<article class="card"><div class="cover"><span class="placeholder">◎</span></div><div class="cardbody"><h3>'+esc(x.title||'未附照片')+'</h3><p>'+esc(x.notes)+'</p><button data-edit="'+esc(x.id)+'">編輯</button></div></article>').join('')+'</div>';
+$('backBtn').onclick=showHome;$('mapBtn').onclick=()=>window.open(link,'_blank','noopener');$('compareBtn').onclick=()=>{compare=!compare;render()};m.querySelectorAll('[data-photo]').forEach(b=>b.onclick=()=>openViewer(p,+b.dataset.photo));m.querySelectorAll('[data-edit]').forEach(b=>b.onclick=()=>openEditor(records.find(x=>x.id===b.dataset.edit)));return}
+let countries=[...new Set(all.map(r=>r.country))].sort(),groups=groupRows(all.filter(r=>(!country||country===r.country)&&wMatch(r)));
+m.innerHTML='<div class="hero"><div><div class="eyebrow">COLLECTION JOURNAL · V2</div><h1>我的收藏相簿</h1><p>旅途中的每一枚紀念</p></div><div class="stats"><div class="stat"><b>'+groupRows(all).length+'</b><small>景點</small></div><div class="stat"><b>'+photos(all).length+'</b><small>照片</small></div><div class="stat"><b>'+sum(all)+'</b><small>已填枚數</small></div></div></div><div class="tabs"><button data-type="press" class="'+(kind==='press'?'active':'')+'">壓幣</button><button data-type="round" class="'+(kind==='round'?'active':'')+'">圓幣</button></div><div class="search"><input id="search" placeholder="搜尋國家、城市、景點、款式…" value="'+esc(query)+'"><button id="clearSearch">清除</button></div><div class="filters"><button data-country="" class="'+(!country?'active':'')+'">全部</button>'+countries.map(c=>'<button data-country="'+esc(c)+'" class="'+(country===c?'active':'')+'">'+esc(c)+'</button>').join('')+'</div><div class="sectionline"><h2>景點相簿</h2><span class="muted">'+groups.length+' 個景點</span></div>'+(groups.length?'<div class="grid">'+groups.map((rows,i)=>{let r=rows[0],p=photos(rows);return '<button class="card" data-group="'+i+'"><div class="cover">'+cover(p[0])+'<span class="badge">'+p.length+' 張照片</span></div><div class="cardbody"><div class="eyebrow">'+esc(label(r))+'</div><h3>'+esc(r.place)+'</h3><div class="meta">'+sum(rows)+' 枚已填數量 · '+rows.length+' 筆紀錄</div></div></button>'}).join('')+'</div>':'<div class="empty"><h2>'+(all.length?'找不到符合的收藏':'開始你的收藏旅程')+'</h2><p>'+(all.length?'試著搜尋其他關鍵字或地區。':'同一個景點的收藏，可以用一張或多張照片一起記錄。')+'</p><button id="emptyAdd" class="primary">'+(all.length?'清除篩選':'＋ 新增第一筆收藏')+'</button></div>');
+m.querySelectorAll('[data-type]').forEach(b=>b.onclick=()=>{kind=b.dataset.type;showHome()});m.querySelectorAll('[data-country]').forEach(b=>b.onclick=()=>{country=b.dataset.country;render()});m.querySelectorAll('[data-group]').forEach(b=>b.onclick=()=>{active=key(groups[+b.dataset.group][0]);compare=false;render()});$('search').oninput=e=>{let pos=e.target.selectionStart;query=e.target.value;render();$('search').focus();$('search').setSelectionRange(pos,pos)};$('clearSearch').onclick=()=>{query='';render()};if($('emptyAdd'))$('emptyAdd').onclick=()=>all.length?showHome():openEditor();
+}
+function lists(){for(const [f,field] of [['countryList','country'],['cityList','city'],['placeList','place']])$(f).innerHTML=[...new Set(records.map(r=>r[field]).filter(Boolean))].map(v=>'<option value="'+esc(v)+'">').join('')}
+function openEditor(r=null){editing=r;pending=r?r.photos.map(p=>({...p})):[];let base=r||(active?records.find(x=>key(x)===active):null);$('editTitle').textContent=r?'編輯收藏':'新增收藏';$('kind').value=base?.type||kind;$('country').value=base?.country||'';$('city').value=base?.city||'';$('place').value=base?.place||'';$('map').value=base?.map||'';for(const f of ['title','date','notes'])$(f).value=r?.[f]||'';$('files').value='';lists();drawPending();$('editor').showModal()}
+function drawPending(){$('pending').innerHTML=pending.map((p,i)=>'<div class="pending"><img src="'+esc(p.src)+'" alt="預覽"><div><label>照片 '+(i+1)+' 的枚數</label><input data-count="'+i+'" type="number" min="0" max="100000" step="1" placeholder="未知／選填" value="'+(p.count??'')+'"></div><button type="button" data-remove="'+i+'">✕</button></div>').join('')+(editing?'<button type="button" id="deleteEntry" class="danger">刪除整筆收藏</button>':'');$('pending').querySelectorAll('[data-count]').forEach(el=>el.oninput=()=>{pending[+el.dataset.count].count=el.value===''?null:Math.max(0,Math.floor(Number(el.value)))});$('pending').querySelectorAll('[data-remove]').forEach(el=>el.onclick=()=>{pending.splice(+el.dataset.remove,1);drawPending()});if($('deleteEntry'))$('deleteEntry').onclick=async()=>{if(confirm('確定刪除這筆收藏及其照片？'))try{await persist(records.filter(x=>x.id!==editing.id));$('editor').close();notify('已刪除')}catch(e){notify('刪除失敗：'+e.message)}}}
+function compress(file){return new Promise((resolve,reject)=>{let url=URL.createObjectURL(file),img=new Image;img.onload=()=>{try{let scale=Math.min(1,1800/Math.max(img.width,img.height)),c=document.createElement('canvas');c.width=Math.max(1,Math.round(img.width*scale));c.height=Math.max(1,Math.round(img.height*scale));let g=c.getContext('2d');g.fillStyle='#fff';g.fillRect(0,0,c.width,c.height);g.drawImage(img,0,0,c.width,c.height);resolve(c.toDataURL('image/jpeg',.86))}catch(e){reject(e)}finally{URL.revokeObjectURL(url)}};img.onerror=()=>{URL.revokeObjectURL(url);reject(Error('無法讀取照片'))};img.src=url})}
+$('files').onchange=async e=>{loadingPhotos=true;$('saveBtn').disabled=true;let files=[...e.target.files];try{for(let file of files){pending.push({id:uid(),src:await compress(file),count:null});drawPending()}}catch(err){notify(err.message)}finally{loadingPhotos=false;$('saveBtn').disabled=false;e.target.value=''}};
+$('editForm').onsubmit=async e=>{e.preventDefault();if(loadingPhotos)return;let r={id:editing?.id||uid(),type:$('kind').value,country:$('country').value.trim(),city:$('city').value.trim(),place:$('place').value.trim(),map:$('map').value.trim(),title:$('title').value.trim(),date:$('date').value,notes:$('notes').value.trim(),photos:pending.map(p=>({...p})),updated:new Date().toISOString(),demo:editing?.demo||false};if(!r.country||!r.place){notify('請填寫國家與景點');return}try{$('saveBtn').disabled=true;await persist([r,...records.filter(x=>x.id!==r.id)]);kind=r.type;active=key(r);compare=false;render();$('editor').close();notify('收藏已儲存')}catch(err){notify('無法儲存：'+err.message)}finally{$('saveBtn').disabled=false}};
+function openViewer(list,pos){viewList=list;viewPos=pos;drawViewer();$('viewer').showModal()}
+function drawViewer(){let p=viewList[viewPos];$('largePhoto').src=p.src;$('viewTitle').textContent=p.row.title||p.row.place;$('photoIndex').textContent=(viewPos+1)+' / '+viewList.length;$('viewImage').classList.remove('zoom');$('zoomBtn').textContent='放大';$('prevPhoto').disabled=viewPos===0;$('nextPhoto').disabled=viewPos===viewList.length-1}
+$('zoomBtn').onclick=()=>{$('viewImage').classList.toggle('zoom');$('zoomBtn').textContent=$('viewImage').classList.contains('zoom')?'縮小':'放大'};$('prevPhoto').onclick=()=>{if(viewPos>0){viewPos--;drawViewer()}};$('nextPhoto').onclick=()=>{if(viewPos<viewList.length-1){viewPos++;drawViewer()}};$('closeView').onclick=()=>$('viewer').close();let touchX=0;$('viewImage').ontouchstart=e=>touchX=e.changedTouches[0].clientX;$('viewImage').ontouchend=e=>{if($('viewImage').classList.contains('zoom'))return;let d=e.changedTouches[0].clientX-touchX;if(d>70)$('prevPhoto').click();if(d< -70)$('nextPhoto').click()};
+function normalize(r){return {id:String(r.id||uid()),type:r.type==='round'?'round':'press',country:String(r.country||'未分類'),city:String(r.city||''),place:String(r.place||'未指定景點'),map:safeLink(r.map),title:String(r.title||''),notes:String(r.notes||''),date:String(r.date||''),updated:String(r.updated||new Date().toISOString()),demo:!!r.demo,photos:Array.isArray(r.photos)?r.photos.filter(p=>validImage(p.src)).map(p=>({id:String(p.id||uid()),src:p.src,count:p.count==null?null:Math.max(0,Math.floor(Number(p.count)||0)),thumb:thumbValues(p)})):[]}}
+function convert(data){if(Array.isArray(data.records))return data.records.map(normalize);if(!Array.isArray(data.pressCoins)&&!Array.isArray(data.roundCoins)&&!Array.isArray(data.coins))throw Error('不支援的備份格式');return [...(data.pressCoins||data.coins||[]).map(r=>({...r,type:'press'})),...(data.roundCoins||[]).map(r=>({...r,type:'round'}))].map(r=>normalize({id:'legacy-'+r.type+'-'+(r.id||uid()),type:r.type,country:r.category||'未分類',place:r.location||r.title||'未指定景點',title:r.title,notes:r.notes,map:r.mapUrl,date:r.date,photos:validImage(r.image)?[{src:r.image,count:1}]:[]}))}
+$('exportBtn').onclick=()=>{let b=new Blob([JSON.stringify({version:2,records,exportTime:new Date().toISOString()})],{type:'application/json'}),url=URL.createObjectURL(b),a=document.createElement('a');a.href=url;a.download='coin_atlas_backup_'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)};
+$('importFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let incoming=convert(JSON.parse(await f.text())),ids=new Set(records.map(r=>r.id)),fresh=incoming.filter(r=>{if(ids.has(r.id))return false;ids.add(r.id);return true});if(!confirm('將合併 '+fresh.length+' 筆新收藏，保留目前紀錄。繼續？'))return;await persist([...fresh,...records]);notify('匯入完成：'+fresh.length+' 筆')}catch(err){notify('匯入失敗：'+err.message)}finally{e.target.value=''}};
+function samplePhoto(n,color){let c=document.createElement('canvas');c.width=1000;c.height=650;let g=c.getContext('2d');g.fillStyle='#e6ded0';g.fillRect(0,0,1000,650);for(let i=0;i<n;i++){let x=125+i*(750/Math.max(1,n-1));g.save();g.translate(x,325);g.rotate((i%2?1:-1)*.12);g.fillStyle=color;g.beginPath();g.ellipse(0,0,77,145,0,0,Math.PI*2);g.fill();g.strokeStyle='#fff6c8';g.lineWidth=6;g.stroke();g.fillStyle='#fff6c8';g.font='bold 42px serif';g.textAlign='center';g.fillText('★',0,10);g.font='19px serif';g.fillText('DEMO '+(i+1),0,45);g.restore()}return c.toDataURL('image/jpeg',.86)}
+$('demoBtn').onclick=async()=>{if(records.some(r=>r.demo)){notify('示範已存在');return}let demo=[['press','日本','東京','東京迪士尼樂園',4],['press','日本','京都','任天堂博物館',3],['press','台灣','南投','日月潭',2],['round','日本','山梨','富士山',2]].map(([type,country,city,place,n])=>normalize({id:uid(),type,country,city,place,title:'示範收藏',demo:true,photos:[{src:samplePhoto(n,'#ad7850'),count:n},{src:samplePhoto(1,'#ba9559'),count:1}]}));try{await persist([...demo,...records]);notify('已加入示範資料');$('settings').close()}catch(e){notify(e.message)}};
+$('clearDemo').onclick=async()=>{try{await persist(records.filter(r=>!r.demo));notify('已移除示範資料')}catch(e){notify(e.message)}};
+$('homeBtn').onclick=showHome;$('addBtn').onclick=()=>openEditor();$('settingsBtn').onclick=()=>$('settings').showModal();document.querySelectorAll('[data-close]').forEach(b=>b.onclick=()=>$(b.dataset.close).close());
+(async()=>{try{db=await openDB();records=await load();ready=true;$('status').textContent='本機模式';render()}catch(e){$('status').textContent='儲存不可用';render();notify('瀏覽器無法啟用本機儲存，請以一般瀏覽器開啟。')}})();
+</script>
+<script>
+// Display-only preferences; existing collection data remains unchanged.
+const displayBox=document.createElement('div');
+displayBox.className='settingbox';
+displayBox.innerHTML='<h3>縮圖顯示設定</h3><p>所有照片使用相同尺寸框，完整呈現原圖，不裁切。</p><div class="row" style="margin-top:10px"><div><label for="thumbSize">縮圖大小</label><select id="thumbSize"><option value="compact">小｜密集瀏覽</option><option value="standard">中｜預設</option><option value="large">大｜清楚比對</option></select></div><div><label for="thumbRatio">縮圖比例</label><select id="thumbRatio"><option value="landscape">橫式 4:3</option><option value="square">正方形 1:1</option><option value="portrait">直式 3:4</option></select></div></div>';
+$('settings').insertBefore(displayBox,$('settings').querySelector('.settingbox'));
+function applyThumbPrefs(){document.body.dataset.size=$('thumbSize').value;document.body.dataset.ratio=$('thumbRatio').value;try{localStorage.setItem('coin-atlas-display',JSON.stringify({size:$('thumbSize').value,ratio:$('thumbRatio').value}))}catch{}}
+try{const pref=JSON.parse(localStorage.getItem('coin-atlas-display')||'{}');$('thumbSize').value=['compact','standard','large'].includes(pref.size)?pref.size:'standard';$('thumbRatio').value=['landscape','square','portrait'].includes(pref.ratio)?pref.ratio:'landscape'}catch{}
+$('thumbSize').onchange=applyThumbPrefs;$('thumbRatio').onchange=applyThumbPrefs;applyThumbPrefs();
+document.addEventListener('keydown',e=>{if(!$('viewer').open)return;if(e.key==='ArrowLeft')$('prevPhoto').click();if(e.key==='ArrowRight')$('nextPhoto').click()});
+</script>
+<dialog id="thumbDialog"><div class="modalhead"><h2>調整這張照片的縮圖</h2><button id="thumbCancel">✕</button></div><p>拖曳照片調整位置，或使用滑桿放大。只影響縮圖，原始照片不會被裁切。</p><div class="thumb-preview" id="thumbPreview"><img id="thumbImage" alt="縮圖預覽"></div><div class="thumb-controls"><div><label for="thumbZoom">放大倍率 <span id="zoomValue"></span></label><input id="thumbZoom" type="range" min="1" max="4" step=".025"></div><div><label for="thumbX">左右位置</label><input id="thumbX" type="range" min="-100" max="100" step="1"></div><div><label for="thumbY">上下位置</label><input id="thumbY" type="range" min="-100" max="100" step="1"></div></div><div class="footer-actions"><button id="thumbReset">還原完整照片</button><button class="primary" id="thumbSave">套用縮圖</button></div></dialog>
+<script>
+let thumbIndex=-1,thumbDraft={zoom:1,x:0,y:0},dragThumb=null;
+function paintThumb(){for(const [id,k] of [['thumbZoom','zoom'],['thumbX','x'],['thumbY','y']])$(id).value=thumbDraft[k];$('zoomValue').textContent=Math.round(thumbDraft.zoom*100)+'%';$('thumbImage').style.transform=thumbTransform(thumbDraft)}
+function openThumb(i){thumbIndex=i;thumbDraft=thumbValues(pending[i]);$('thumbImage').src=pending[i].src;paintThumb();$('thumbDialog').showModal()}
+const oldDrawPending=drawPending;
+drawPending=function(){oldDrawPending();$('pending').querySelectorAll('.pending').forEach((el,i)=>{let button=document.createElement('button');button.type='button';button.className='thumb-edit';button.textContent='調整縮圖';button.onclick=()=>openThumb(i);el.children[1].appendChild(button)})};
+for(const [id,k] of [['thumbZoom','zoom'],['thumbX','x'],['thumbY','y']])$(id).oninput=()=>{thumbDraft[k]=Number($(id).value);paintThumb()};
+$('thumbPreview').onpointerdown=e=>{dragThumb={x:e.clientX,y:e.clientY,startX:thumbDraft.x,startY:thumbDraft.y};$('thumbPreview').setPointerCapture(e.pointerId)};
+$('thumbPreview').onpointermove=e=>{if(!dragThumb)return;const b=$('thumbPreview').getBoundingClientRect();thumbDraft.x=Math.max(-100,Math.min(100,dragThumb.startX+(e.clientX-dragThumb.x)*100/b.width));thumbDraft.y=Math.max(-100,Math.min(100,dragThumb.startY+(e.clientY-dragThumb.y)*100/b.height));paintThumb()};
+$('thumbPreview').onpointerup=$('thumbPreview').onpointercancel=()=>{dragThumb=null};
+$('thumbCancel').onclick=()=>$('thumbDialog').close();$('thumbReset').onclick=()=>{thumbDraft={zoom:1,x:0,y:0};paintThumb()};
+$('thumbSave').onclick=()=>{if(pending[thumbIndex])pending[thumbIndex].thumb={...thumbDraft};$('thumbDialog').close();drawPending()};
+// Keep global frame settings independent of an individual photo's framing.
+displayBox.querySelector('p').textContent='所有照片使用統一外框；每張照片可在收藏編輯中獨立調整縮圖構圖。';
+</script>
+<script>
+// Keep the mobile search input mounted while filtering, preserving the keyboard and IME.
+const mobileSearch=document.createElement('div');
+mobileSearch.className='mobile-search';
+mobileSearch.innerHTML='<span aria-hidden="true">⌕</span><input id="mobileQuery" type="search" placeholder="搜尋景點、國家、款式" aria-label="搜尋收藏" autocomplete="off"><button id="mobileClear" type="button" aria-label="清除搜尋">✕</button>';
+document.querySelector('header').appendChild(mobileSearch);
+let composing=false,mobileHomeScroll=0,mobileSearchTimer;
+const mobileQuery=$('mobileQuery'),mobileMedia=matchMedia('(max-width:650px)');
+function mobileFilter(){query=mobileQuery.value;render()}
+mobileQuery.addEventListener('compositionstart',()=>{composing=true;clearTimeout(mobileSearchTimer)});
+mobileQuery.addEventListener('compositionend',()=>{composing=false;mobileFilter()});
+mobileQuery.addEventListener('input',()=>{if(!composing){clearTimeout(mobileSearchTimer);mobileSearchTimer=setTimeout(mobileFilter,100)}});
+$('mobileClear').onclick=()=>{clearTimeout(mobileSearchTimer);mobileQuery.value='';mobileFilter();mobileQuery.focus()};
+const priorRender=render;
+render=function(){
+  priorRender();
+  mobileSearch.hidden=!!active;
+  if(!composing&&mobileQuery.value!==query)mobileQuery.value=query;
+  const line=document.querySelector('.sectionline');
+  if(line){
+    const tools=document.createElement('div');tools.className='mobile-tools';
+    for(const [size,icon,label] of [['standard','▦','雙欄'],['large','▤','大圖']]){
+      const btn=document.createElement('button');btn.type='button';btn.textContent=icon;btn.title=label;btn.setAttribute('aria-label',label);btn.setAttribute('aria-pressed',String(document.body.dataset.size===size));
+      btn.onclick=()=>{$('thumbSize').value=size;applyThumbPrefs();tools.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b===btn)))};tools.appendChild(btn)
     }
-
-    function coinApp() {
-      return {
-        isOpen: false, isNewCat: false, isDetailOpen: false, isCatModalOpen: false, isEditMode: false, isDetailEditMode: false, isSidebarOpen: false, compressStatus: '', newCatInput: '',
-        
-        dragIdx: null,
-        dragOverIdx: null,
-
-        currentTab: 'press', 
-        pressCategory: '全部',
-        roundCategory: '全部',
-        pressCategories: ['台灣', '日本', '遊樂園', '博物館'],
-        roundCategories: ['紀念金幣', '活動限定', '景點收集'],
-        pressCoins: [],
-        roundCoins: [],
-        
-        form: { title: '', category: '', newCategory: '', location: '', mapUrl: '', notes: '', image: '' },
-        detailCoin: { id: '', title: '', category: '', location: '', mapUrl: '', notes: '', date: '', image: '', type: 'press' },
-
-        init() {
-          try {
-            const savedPressCat = localStorage.getItem('press_categories');
-            const savedRoundCat = localStorage.getItem('round_categories');
-            const savedPressCoins = localStorage.getItem('press_data');
-            const savedRoundCoins = localStorage.getItem('round_data');
-            
-            const oldCategories = localStorage.getItem('coin_categories');
-            const oldCoins = localStorage.getItem('coin_data');
-            
-            if (savedPressCat) this.pressCategories = JSON.parse(savedPressCat);
-            else if (oldCategories) this.pressCategories = JSON.parse(oldCategories);
-
-            if (savedRoundCat) this.roundCategories = JSON.parse(savedRoundCat);
-            
-            if (savedPressCoins) this.pressCoins = JSON.parse(savedPressCoins);
-            else if (oldCoins) this.pressCoins = JSON.parse(oldCoins);
-
-            if (savedRoundCoins) this.roundCoins = JSON.parse(savedRoundCoins);
-
-            this.pressCoins.forEach(c => { if(!c.type) c.type = 'press'; });
-            this.roundCoins.forEach(c => { if(!c.type) c.type = 'round'; });
-          } catch(e) {
-            console.error('初始化資料加載失敗，切換安全防禦預設值。', e);
-          }
-          this.form.category = this.getCurrentCategories()[0] || '未分類';
-          this.saveToStorage();
-        },
-        saveToStorage() { 
-          try {
-            localStorage.setItem('press_categories', JSON.stringify(this.pressCategories)); 
-            localStorage.setItem('round_categories', JSON.stringify(this.roundCategories)); 
-            localStorage.setItem('press_data', JSON.stringify(this.pressCoins)); 
-            localStorage.setItem('round_data', JSON.stringify(this.roundCoins)); 
-          } catch(e) {
-            console.error('儲存失敗', e);
-          }
-        },
-        
-        getCurrentCategories() { 
-          return this.currentTab === 'press' ? this.pressCategories : this.roundCategories; 
-        },
-        getCurrentTabCoins() { 
-          return this.currentTab === 'press' ? this.pressCoins : this.roundCoins; 
-        },
-        getActiveCategory() { 
-          return this.currentTab === 'press' ? this.pressCategory : this.roundCategory; 
-        },
-        setCategory(val) { 
-          if(this.currentTab === 'press') { this.pressCategory = val; } 
-          else { this.roundCategory = val; } 
-        },
-        
-        switchTab(tab) {
-          this.currentTab = tab;
-          this.isEditMode = false;
-          this.isSidebarOpen = false;
-        },
-
-        // 手機專用：觸控移動監聽邏輯
-        handleTouchMove(e) {
-          e.preventDefault(); // 防止手機畫面滾動
-          const touch = e.touches[0];
-          // 抓取手指當前碰到的 DOM 節點
-          const target = document.elementFromPoint(touch.clientX, touch.clientY);
-          if (!target) return;
-          
-          // 往上尋找帶有 category-item 標記的分類元素
-          const item = target.closest('.category-item');
-          if (item) {
-            const idx = parseInt(item.getAttribute('data-index'));
-            if (!isNaN(idx)) {
-              this.dragOverIdx = idx;
-            }
-          }
-        },
-
-        // 手機專用：手指放開時進行陣列排序重組
-        handleTouchEnd() {
-          if (this.dragIdx !== null && this.dragOverIdx !== null && this.dragIdx !== this.dragOverIdx) {
-            this.handleDrop(this.dragOverIdx);
-          }
-          this.dragIdx = null;
-          this.dragOverIdx = null;
-        },
-
-        handleDrop(targetIdx) {
-          if (this.dragIdx === null || this.dragIdx === targetIdx) return;
-          let targetCategories = this.currentTab === 'press' ? this.pressCategories : this.roundCategories;
-          const draggedItem = targetCategories.splice(this.dragIdx, 1)[0];
-          targetCategories.splice(targetIdx, 0, draggedItem);
-          this.saveToStorage();
-        },
-
-        exportData() {
-          const backupData = { 
-            pressCategories: this.pressCategories, roundCategories: this.roundCategories,
-            pressCoins: this.pressCoins, roundCoins: this.roundCoins,
-            exportTime: new Date().toLocaleString() 
-          };
-          const dataStr = "data:text/json;charset=utf-8," + encodeURIComponent(JSON.stringify(backupData));
-          const downloadAnchor = document.createElement('a'); downloadAnchor.setAttribute("href", dataStr); downloadAnchor.setAttribute("download", `壓幣與圓幣珍藏誌_綜合備份_${new Date().toISOString().split('T')[0]}.json`);
-          document.body.appendChild(downloadAnchor); downloadAnchor.click(); downloadAnchor.remove();
-        },
-        importData(event) {
-          const file = event.target.files[0]; if (!file) return; const reader = new FileReader();
-          reader.onload = (e) => {
-            try {
-              const imported = JSON.parse(e.target.result);
-              if (imported.pressCategories || imported.categories) {
-                if (confirm(`成功讀取備份！匯入將會覆蓋目前的紀錄。是否確定還原？`)) { 
-                  this.pressCategories = imported.pressCategories || imported.categories || [];
-                  this.roundCategories = imported.roundCategories || ['紀念金幣', '活動限定', '景點收集'];
-                  this.pressCoins = imported.pressCoins || imported.coins || [];
-                  this.roundCoins = imported.roundCoins || [];
-                  this.saveToStorage(); 
-                  this.pressCategory = '全部';
-                  this.roundCategory = '全部';
-                  alert('🎉 還原成功！'); 
-                }
-              } else { alert('這好像不是正確的備份檔喔！'); }
-            } catch (err) { alert('檔案解析失敗。'); }
-          };
-          reader.readAsText(file); event.target.value = '';
-        },
-        addNewCategory() {
-          if (this.newCatInput && this.newCatInput.trim()) {
-            const name = this.newCatInput.trim();
-            if (this.currentTab === 'press') {
-              if (!this.pressCategories.includes(name)) this.pressCategories.push(name);
-            } else {
-              if (!this.roundCategories.includes(name)) this.roundCategories.push(name);
-            }
-            this.saveToStorage(); 
-            this.newCatInput = ''; 
-            this.isCatModalOpen = false; 
-          }
-        },
-        openDetailModal(coin) { this.detailCoin = { ...coin }; this.isDetailEditMode = false; this.isDetailOpen = true; },
-        toggleDetailEditMode() {
-          if (this.isDetailEditMode) {
-            let targetCoins = this.detailCoin.type === 'round' ? this.roundCoins : this.pressCoins;
-            const index = targetCoins.findIndex(c => c.id === this.detailCoin.id); 
-            if (index !== -1) { targetCoins[index] = { ...this.detailCoin }; this.saveToStorage(); } 
-            this.isDetailEditMode = false;
-          } else { this.isDetailEditMode = true; }
-        },
-        openAddModal() { this.form.category = this.getCurrentCategories()[0] || '未分類'; this.isOpen = true; },
-        editCategoryPrompt(oldName) {
-          const name = prompt(`要把「${oldName}」分類修改為什麼名稱？`, oldName);
-          if (name && name.trim() && name.trim() !== oldName) {
-            const trimmed = name.trim(); 
-            if (this.currentTab === 'press') {
-              const idx = this.pressCategories.indexOf(oldName); if (idx !== -1) this.pressCategories[idx] = trimmed;
-              this.pressCoins.forEach(c => { if (c.category === oldName) c.category = trimmed; });
-            } else {
-              const idx = this.roundCategories.indexOf(oldName); if (idx !== -1) this.roundCategories[idx] = trimmed;
-              this.roundCoins.forEach(c => { if (c.category === oldName) c.category = trimmed; });
-            }
-            if (this.getActiveCategory() === oldName) this.setCategory(trimmed);
-            this.saveToStorage();
-          }
-        },
-        deleteCategory(catName) {
-          const coinCount = this.getCategoryCount(catName); let confirmMsg = `確定要刪除「${catName}」分類嗎？`;
-          if (coinCount > 0) confirmMsg = `「${catName}」分類下還有 ${coinCount} 個收藏，刪除後將歸為「未分類」。確定刪除？`;
-          if (confirm(confirmMsg)) {
-            if(this.currentTab === 'press') {
-              this.pressCategories = this.pressCategories.filter(c => c !== catName);
-              this.pressCoins.forEach(coin => { if (coin.category === catName) coin.category = '未分類'; });
-              if (coinCount > 0 && !this.pressCategories.includes('未分類')) this.pressCategories.push('未分類');
-            } else {
-              this.roundCategories = this.roundCategories.filter(c => c !== catName);
-              this.roundCoins.forEach(coin => { if (coin.category === catName) coin.category = '未分類'; });
-              if (coinCount > 0 && !this.roundCategories.includes('未分類')) this.roundCategories.push('未分類');
-            }
-            if (this.getActiveCategory() === catName) this.setCategory('全部'); 
-            this.saveToStorage();
-          }
-        },
-        deleteCoin(id) { 
-          if (confirm("確定要刪除這筆收藏紀錄嗎？")) { 
-            this.pressCoins = this.pressCoins.filter(c => c.id !== id); 
-            this.roundCoins = this.roundCoins.filter(c => c.id !== id); 
-            this.saveToStorage(); 
-            this.isDetailOpen = false; 
-          } 
-        },
-        handleImageUpload(event, target) {
-          const file = event.target.files[0]; if (!file) return; this.compressStatus = '⚡ 正在壓縮相片...'; const reader = new FileReader();
-          reader.onload = (e) => {
-            const img = new Image(); img.src = e.target.result;
-            img.onload = () => {
-              const canvas = document.createElement('canvas'); const ctx = canvas.getContext('2d'); const maxW = 800; const scale = maxW / img.width;
-              if (img.width > maxW) { canvas.width = maxW; canvas.height = img.height * scale; } else { canvas.width = maxW; canvas.height = img.height; }
-              ctx.drawImage(img, 0, 0, canvas.width, canvas.height); const compressedBase64 = canvas.toDataURL('image/jpeg', 0.6);
-              if (target === 'form') { this.form.image = compressedBase64; } else if (target === 'detail') { this.detailCoin.image = compressedBase64; }
-              this.compressStatus = '✅ 壓縮完成！'; setTimeout(() => { this.compressStatus = ''; }, 2000);
-            };
-          };
-          reader.readAsDataURL(file);
-        },
-        getCategoryCount(category) { 
-          return (this.getCurrentTabCoins() || []).filter(c => c.category === category).length; 
-        },
-        filteredCoins() { 
-          let currentCat = this.getActiveCategory();
-          let coins = this.getCurrentTabCoins() || [];
-          if (currentCat === '全部') return coins; 
-          return coins.filter(c => c.category === currentCat); 
-        },
-        saveCoin() {
-          const finalCategory = this.isNewCat ? this.form.newCategory : this.form.category;
-          
-          if (this.currentTab === 'press') {
-            if (this.isNewCat && this.form.newCategory && !this.pressCategories.includes(this.form.newCategory)) this.pressCategories.push(this.form.newCategory);
-            this.pressCoins.push({ id: Date.now(), title: this.form.title, category: finalCategory, location: this.form.location || '', mapUrl: this.form.mapUrl || '', notes: this.form.notes || '', date: new Date().toISOString().split('T')[0], image: this.form.image, type: 'press' });
-          } else {
-            if (this.isNewCat && this.form.newCategory && !this.roundCategories.includes(this.form.newCategory)) this.roundCategories.push(this.form.newCategory);
-            this.roundCoins.push({ id: Date.now(), title: this.form.title, category: finalCategory, location: this.form.location || '', mapUrl: this.form.mapUrl || '', notes: this.form.notes || '', date: new Date().toISOString().split('T')[0], image: this.form.image, type: 'round' });
-          }
-          
-          this.saveToStorage(); 
-          this.isOpen = false; 
-          this.isNewCat = false; 
-          this.form = { title: '', category: this.getCurrentCategories()[0] || '未分類', newCategory: '', location: '', mapUrl: '', notes: '', image: '' };
-        }
-      }
-    }
-  </script>
+    line.appendChild(tools)
+  }
+  if(!active){
+    document.querySelectorAll('[data-group]').forEach(btn=>{const fn=btn.onclick;btn.onclick=()=>{mobileHomeScroll=window.scrollY;mobileQuery.blur();fn();window.scrollTo(0,0)}});
+    if($('search')){$('search').addEventListener('compositionstart',()=>composing=true);$('search').addEventListener('compositionend',e=>{composing=false;query=e.target.value;render();$('search').focus()});const fn=$('search').oninput;$('search').oninput=e=>{if(!composing&&!e.isComposing)fn(e)}}
+    $('addBtn').textContent='＋ 新增收藏';
+  }else{
+    $('addBtn').textContent='＋ 此景點新增';
+    $('backBtn').onclick=()=>{active=null;compare=false;render();window.scrollTo(0,mobileHomeScroll)}
+  }
+};
+const photoInput=$('files'),camera=document.createElement('input');
+camera.id='cameraInput';camera.type='file';camera.accept='image/*';camera.setAttribute('capture','environment');camera.hidden=true;
+const cameraButton=document.createElement('button');cameraButton.type='button';cameraButton.className='mobile-camera';cameraButton.textContent='📷 直接拍照';cameraButton.onclick=()=>camera.click();
+photoInput.after(camera,cameraButton);camera.onchange=photoInput.onchange;
+const oldOpenEditor=openEditor;
+openEditor=function(r=null){oldOpenEditor(r);$('editor').scrollTop=0;if(mobileMedia.matches){document.activeElement?.blur()}};
+const previousHome=showHome;
+$('homeBtn').onclick=()=>{previousHome();window.scrollTo(0,0)};
+render();
+</script>
+<dialog id="categoryDialog"><div class="modalhead"><h2>自訂分類管理</h2><button id="catClose">✕</button></div><p>區域、製造商、系列皆可自由命名。壓幣與圓幣分開管理。</p><div class="group" style="margin-top:12px"><label for="catKind">收藏類型</label><select id="catKind"><option value="press">壓幣</option><option value="round">圓幣</option></select></div><div class="category-field"><input id="catName" placeholder="例如：關東、Penny Press"><button class="primary" id="catCreate">新增</button></div><div id="catRows"></div></dialog>
+<script>
+let customCats={press:[],round:[]},categoryFilter='';
+try{let saved=JSON.parse(localStorage.getItem('coin-atlas-categories')||'{}');for(const k of ['press','round'])if(Array.isArray(saved[k]))customCats[k]=saved[k].filter(x=>typeof x==='string'&&x.trim())}catch{}
+function catList(type){return [...new Set([...customCats[type],...records.filter(r=>r.type===type).map(r=>r.category).filter(Boolean)])]}
+function saveCats(){try{localStorage.setItem('coin-atlas-categories',JSON.stringify(customCats))}catch{}}
+function addCat(type,name){name=name.trim();if(!name||catList(type).includes(name))return false;customCats[type].push(name);saveCats();return true}
+const categoryGroup=document.createElement('div');categoryGroup.className='group';
+categoryGroup.innerHTML='<label for="recordCategory">自訂分類（選填）</label><div class="category-field"><select id="recordCategory"></select><button type="button" id="quickCat">＋ 新分類</button></div><p class="hint">可用區域或製造商分類，與國家、城市及景點分開。</p>';
+$('kind').closest('.row').after(categoryGroup);
+function fillCatSelect(value=''){let type=$('kind').value;$('recordCategory').innerHTML='<option value="">未分類</option>'+catList(type).map(c=>'<option value="'+esc(c)+'">'+esc(c)+'</option>').join('');$('recordCategory').value=value}
+$('kind').addEventListener('change',()=>fillCatSelect());
+$('quickCat').onclick=()=>{let name=prompt('輸入新分類名稱（區域、製造商等）');if(name&&name.trim()){name=name.trim();addCat($('kind').value,name);fillCatSelect(name);render()}};
+const categoryOpenEditor=openEditor;
+openEditor=function(r=null){categoryOpenEditor(r);let base=r||(active?records.find(x=>key(x)===active):null);fillCatSelect(base?.category||(!active?categoryFilter:''))};
+const prevPersist=persist;
+// Only the selected record is changed on form save; other edits and imports retain their original category.
+let savingCategory=false;
+const oldSubmit=$('editForm').onsubmit;
+$('editForm').onsubmit=async e=>{if(savingCategory){e.preventDefault();return}savingCategory=true;try{await oldSubmit(e)}finally{savingCategory=false}};
+persist=async function(next){if(savingCategory&&next.length&&next[0].id&&(editing?next[0].id===editing.id:!records.some(r=>r.id===next[0].id))){next[0]={...next[0],category:$('recordCategory').value}}await prevPersist(next)};
+const oldMatch=wMatch;
+wMatch=function(r){if(categoryFilter&&r.category!==categoryFilter)return false;let q=query.trim().toLowerCase();return oldMatch(r)||!!q&&String(r.category||'').toLowerCase().includes(q)};
+const catRender=render;
+render=function(){catRender();if(active){const rows=records.filter(r=>key(r)===active);const tags=[...new Set(rows.map(r=>r.category).filter(Boolean))];if(tags.length){const p=document.querySelector('.albumhero p');p.insertAdjacentHTML('afterend','<div>'+tags.map(c=>'<span class="category-tag">'+esc(c)+'</span>').join(' ')+'</div>')}return}
+ const filters=document.querySelector('.filters');if(!filters)return;
+ const bar=document.createElement('div');bar.className='categorybar';bar.innerHTML='<strong>分類</strong><div class="cat-scroll"><button data-custom="" class="'+(!categoryFilter?'selected':'')+'">全部</button>'+catList(kind).map(c=>'<button data-custom="'+esc(c)+'" class="'+(categoryFilter===c?'selected':'')+'">'+esc(c)+'</button>').join('')+'</div><button id="manageCats">管理 ＋</button>';
+ filters.before(bar);bar.querySelectorAll('[data-custom]').forEach(b=>b.onclick=()=>{categoryFilter=b.dataset.custom;render()});$('manageCats').onclick=()=>openCatDialog(kind);
+ document.querySelectorAll('[data-type]').forEach(b=>{const fn=b.onclick;b.onclick=()=>{categoryFilter='';fn()}});
+ if($('emptyAdd')){const fn=$('emptyAdd').onclick;$('emptyAdd').onclick=()=>{categoryFilter='';fn()}}
+};
+function openCatDialog(type){$('catKind').value=type;drawCats();$('categoryDialog').showModal()}
+function drawCats(){const type=$('catKind').value;$('catRows').innerHTML=catList(type).map(c=>'<div class="catrow"><span>'+esc(c)+' <small class="muted">('+records.filter(r=>r.type===type&&r.category===c).length+' 筆)</small></span><button data-rename="'+esc(c)+'">改名</button><button data-delcat="'+esc(c)+'" class="danger">刪除</button></div>').join('')||'<p class="hint">尚未建立分類</p>';for(const el of $('catRows').querySelectorAll('[data-rename]'))el.onclick=async()=>{let old=el.dataset.rename,n=prompt('新分類名稱',old)?.trim();if(!n||n===old)return;if(catList(type).includes(n)){notify('名稱已存在');return}try{await persist(records.map(r=>r.type===type&&r.category===old?{...r,category:n}:r));customCats[type]=customCats[type].filter(x=>x!==old);customCats[type].push(n);if(kind===type&&categoryFilter===old)categoryFilter=n;saveCats();drawCats();render()}catch(e){notify(e.message)}};for(const el of $('catRows').querySelectorAll('[data-delcat]'))el.onclick=async()=>{let old=el.dataset.delcat;if(!confirm('刪除分類「'+old+'」？收藏會保留並改為未分類。'))return;try{await persist(records.map(r=>r.type===type&&r.category===old?{...r,category:''}:r));customCats[type]=customCats[type].filter(x=>x!==old);if(kind===type&&categoryFilter===old)categoryFilter='';saveCats();drawCats();render()}catch(e){notify(e.message)}}}
+$('catClose').onclick=()=>$('categoryDialog').close();$('catKind').onchange=drawCats;$('catCreate').onclick=()=>{if(addCat($('catKind').value,$('catName').value)){$('catName').value='';drawCats();render()}else notify('請輸入尚未存在的分類名稱')};
+const catSetting=document.createElement('div');catSetting.className='settingbox';catSetting.innerHTML='<h3>自訂分類</h3><p>管理區域、製造商或自訂分類。</p><button id="settingsCats">分類管理</button>';$('settings').appendChild(catSetting);$('settingsCats').onclick=()=>{$('settings').close();openCatDialog(kind)};
+const categoryNormalize=normalize;normalize=function(r){return {...categoryNormalize(r),category:String(r.category||'')}};
+const oldConvert=convert;convert=function(data){let converted=oldConvert(data);if(!Array.isArray(data.records)){let legacy=[...(data.pressCoins||data.coins||[]),...(data.roundCoins||[])];converted=converted.map((r,i)=>({...r,category:String(legacy[i]?.category||'')}))}return converted};
+$('exportBtn').onclick=()=>{let b=new Blob([JSON.stringify({version:3,records,categories:{press:catList('press'),round:catList('round')},exportTime:new Date().toISOString()})],{type:'application/json'}),url=URL.createObjectURL(b),a=document.createElement('a');a.href=url;a.download='coin_atlas_backup_'+new Date().toISOString().slice(0,10)+'.json';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000)};
+$('importFile').onchange=async e=>{let f=e.target.files[0];if(!f)return;try{let data=JSON.parse(await f.text()),incoming=convert(data),ids=new Set(records.map(r=>r.id)),fresh=incoming.filter(r=>{if(ids.has(r.id))return false;ids.add(r.id);return true});if(!confirm('將合併 '+fresh.length+' 筆新收藏及分類，保留目前紀錄。繼續？'))return;await persist([...fresh,...records]);for(const t of ['press','round']){let cats=data.categories?.[t]||(t==='press'?data.pressCategories||data.categories:data.roundCategories);if(Array.isArray(cats))for(const c of cats)if(typeof c==='string')addCat(t,c)}saveCats();render();notify('匯入完成：'+fresh.length+' 筆')}catch(err){notify('匯入失敗：'+err.message)}finally{e.target.value=''}};
+render();
+</script>
+<script>
+// The previous published version's records remain in localStorage.
+// Migrate only once per browser, without deleting the original backup.
+async function migrateOldCollection(){
+  if(!ready)return;
+  const marker='coin-atlas-v2-migrated-v1';
+  try{
+    if(localStorage.getItem(marker))return;
+    const get=k=>{let s=localStorage.getItem(k);return s?JSON.parse(s):null};
+    const rawPress=get('press_data')??get('coin_data'),rawRound=get('round_data');
+    const rawPressCats=get('press_categories')??get('coin_categories'),rawRoundCats=get('round_categories');
+    if(!Array.isArray(rawPress)&&!Array.isArray(rawRound)&&!Array.isArray(rawPressCats)&&!Array.isArray(rawRoundCats))return;
+    const old={pressCoins:Array.isArray(rawPress)?rawPress:[],roundCoins:Array.isArray(rawRound)?rawRound:[]};
+    const existing=new Set(records.map(r=>r.id)),incoming=convert(old).filter(r=>!existing.has(r.id));
+    await persist([...incoming,...records]);
+    for(const [type,cats] of [['press',rawPressCats],['round',rawRoundCats]])if(Array.isArray(cats))for(const c of cats)if(typeof c==='string')addCat(type,c);
+    saveCats();localStorage.setItem(marker,'1');render();
+    if(incoming.length)notify('已保留並移轉 '+incoming.length+' 筆舊版收藏');
+  }catch(e){notify('舊版資料未移轉，請備份後手動匯入。')}
+}
+// Wait for the existing IndexedDB initializer before migrating.
+const migrationWait=setInterval(()=>{if(ready){clearInterval(migrationWait);migrateOldCollection()}},150);
+setTimeout(()=>clearInterval(migrationWait),15000);
+</script>
 </body>
 </html>
