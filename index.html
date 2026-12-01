@@ -123,6 +123,40 @@ body[data-ratio="portrait"] .thumb-preview{aspect-ratio:3/4;max-width:280px}
   .viewer .viewfoot{padding-bottom:calc(12px + env(safe-area-inset-bottom,0px))}
   .toast{bottom:calc(78px + env(safe-area-inset-bottom,0px))}
 }
+  /* V2.5.3 - PWA 安全邊界修正 */
+@media (display-mode: standalone),
+       (display-mode: fullscreen) {
+
+  :root {
+    --pwa-top: max(32px, env(safe-area-inset-top, 0px));
+    --pwa-bottom: max(48px, env(safe-area-inset-bottom, 0px));
+  }
+
+  header {
+    padding-top: var(--pwa-top);
+  }
+
+  .bottom {
+    padding-bottom: calc(10px + var(--pwa-bottom));
+  }
+
+  dialog:not(.viewer) {
+    max-height: calc(100dvh - var(--pwa-top) - 12px);
+    padding-bottom: calc(16px + var(--pwa-bottom));
+  }
+
+  .viewer .viewbar {
+    padding-top: calc(9px + var(--pwa-top));
+  }
+
+  .viewer .viewfoot {
+    padding-bottom: calc(12px + var(--pwa-bottom));
+  }
+
+  .toast {
+    bottom: calc(78px + var(--pwa-bottom));
+  }
+}
 </style>
 </head>
 <body>
